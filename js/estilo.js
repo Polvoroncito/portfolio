@@ -18,7 +18,8 @@
     '--bg': 'Fondo liso',
   };
   const PALETTES = {
-    'Acuarela (actual)': { '--paper': '#fbf8f1', '--ink': '#1e1e22', '--red': '#e5533d', '--blue': '#3e6fd8', '--deep': '#123a2e', '--bg': '#cfe7d6' },
+    'Collage (actual)': { '--paper': '#fbf8f1', '--ink': '#1c1b18', '--red': '#e5533d', '--blue': '#17808a', '--deep': '#1c1b18', '--bg': '#e6dccb' },
+    'Acuarela': { '--paper': '#fbf8f1', '--ink': '#1e1e22', '--red': '#e5533d', '--blue': '#3e6fd8', '--deep': '#123a2e', '--bg': '#cfe7d6' },
     'Cereza vintage': { '--paper': '#fbf3ea', '--ink': '#2a1a17', '--red': '#b8322a', '--blue': '#2f5d50', '--deep': '#4a1712', '--bg': '#f1d9d2' },
     'Oliva y crema': { '--paper': '#f7f3e3', '--ink': '#24261c', '--red': '#c2562b', '--blue': '#5b6b2f', '--deep': '#2e3a1c', '--bg': '#dfe3c6' },
     'Tinta azul': { '--paper': '#f9f9f6', '--ink': '#1b2340', '--red': '#d9483b', '--blue': '#2b50c8', '--deep': '#1b2340', '--bg': '#d7def0' },
@@ -72,11 +73,15 @@
     ['sonido', 'Sonido al pasar página', 'Hay quien navega con audio y se sorprende.', 'Dejar con volumen bajo: son grabaciones reales y discretas.'],
   ];
 
-  const DEFAULT = { vars: {}, fonts: {}, acuarela: true, sonido: 'hoja', tapa: true, volumen: 45, cursor: 'lapiz', forma: 'redondos', off: [] };
+  const DEFAULT = { vars: {}, fonts: {}, fondo: 'collage', sonido: 'hoja', tapa: true, volumen: 45, cursor: 'lapiz', forma: 'redondos', off: [] };
   let st = { ...DEFAULT };
   try { st = { ...DEFAULT, ...(JSON.parse(localStorage.getItem(KEY) || 'null') || {}) }; } catch (e) {}
   // los sonidos sintéticos de antes se cambian por la grabación de hoja
   if (['suave', 'papel', 'pluma'].includes(st.sonido)) st.sonido = 'hoja';
+  // antes era un interruptor de acuarela sí/no
+  if (st.acuarela === false && !st.fondo_v2) st.fondo = 'liso';
+  delete st.acuarela;
+  st.fondo_v2 = 1;
 
   /* ---------- aplicar ---------- */
   function loadFont(q) {
@@ -98,7 +103,8 @@
       loadFont(opt[2]);
       root.style.setProperty(k, `${opt[1]}, ${FALLBACK[k]}`);
     });
-    body.classList.toggle('fondo-liso', !st.acuarela);
+    body.classList.remove('fondo-liso', 'fondo-acuarela', 'fondo-collage');
+    body.classList.add(`fondo-${st.fondo}`);
     body.classList.remove('btn-redondos', 'btn-suaves', 'btn-rectos');
     body.classList.add(`btn-${st.forma}`);
     body.classList.remove('cur-lapiz', 'cur-tinta');
@@ -144,8 +150,6 @@
     root.style.setProperty(k, e.target.value);
   });
   $('#sws').addEventListener('change', save);
-  $('#stAcuarela').checked = st.acuarela;
-  $('#stAcuarela').addEventListener('change', (e) => { st.acuarela = e.target.checked; apply(); save(); });
 
   // tipografías
   $('#fonts').innerHTML = Object.entries(FONTS).map(([k, f]) =>
@@ -177,6 +181,7 @@
   seg('#stSonido', 'sonido');
   seg('#stCursor', 'cursor');
   seg('#stForma', 'forma');
+  seg('#stFondo', 'fondo');
   $('#stTapa').checked = st.tapa;
   $('#stTapa').addEventListener('change', (e) => { st.tapa = e.target.checked; save(); });
   $('#stVol').value = st.volumen;

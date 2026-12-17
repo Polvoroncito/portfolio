@@ -149,3 +149,4 @@ body.editing .piece:hover { transform: none; }
 }
 .ed-grip svg { width: 14px; height: 14px; fill: currentColor; }
 .cover__label.is-sel { outline: 2px dashed var(--blue); outline-offset: 4px; }
+.ed p.ed-note { background: #fff4d6; color: #5a4300; border-radius: 8px; padding: 8px 10px; }

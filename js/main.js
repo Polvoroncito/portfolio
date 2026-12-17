@@ -14,6 +14,7 @@
     certificaciones: 'Certificaciones', contacto: 'Contacto',
     indice: 'Índice', habilidades: 'Habilidades', automation: 'Automation',
     posts: 'Publicaciones', ilustracion: 'Ilustración',
+    correos: 'Correos HTML', pauta: 'Pauta pagada', fotografia: 'Fotografía', proceso: 'Proceso creativo',
   };
   const editing = () => document.body.classList.contains('editing');
 
@@ -181,7 +182,8 @@
     if (spread > 0) out.push(leaves[spread - 1].querySelector('.back'));
     return out;
   }
-  window.libreta = { goTo, goToSection, visiblePages, pageSound, get spread() { return spread; } };
+  const goToAny = (t) => (mobile.matches ? goPage(t <= 0 ? 0 : t * 2 - 1) : goTo(t));
+  window.libreta = { goTo: goToAny, goToSection, visiblePages, pageSound, get spread() { return spread; } };
 
   /* ---------- eventos ---------- */
   prevBtn.addEventListener('click', () => step(-1));
@@ -223,7 +225,7 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.target.isContentEditable || e.target.closest('input, textarea')) return;
+    if (e.target.isContentEditable || e.target.closest('input, textarea') || document.body.classList.contains('visor-open')) return;
     if (e.key === 'ArrowRight') step(1);
     if (e.key === 'ArrowLeft') step(-1);
     if (e.key === 'Escape' && !editing()) (mobile.matches ? goPage(0) : goTo(0));

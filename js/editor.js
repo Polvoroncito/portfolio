@@ -26,9 +26,22 @@
   const selbox = $('#selbox');
 
   /* ---------- restaurar lo guardado ---------- */
+  // huella del orden de páginas: si la libreta cambió de estructura (páginas
+  // nuevas), lo guardado con la versión anterior no se aplica encima, sino que
+  // se aparta para no perderlo y se incluye en "Descargar cambios".
+  const layoutOf = (root) => [...root.querySelectorAll('.face')].map((f) => f.dataset.section || f.id || 'c').join(',');
+  const LAYOUT = layoutOf(book);
+  const OLD_KEY = 'libreta-cms-anterior';
+  let anterior = null;
+  try { anterior = JSON.parse(localStorage.getItem(OLD_KEY) || 'null'); } catch (e) {}
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved?.book) book.innerHTML = saved.book;
+    if (saved?.book && saved.layout === LAYOUT) book.innerHTML = saved.book;
+    else if (saved?.book) {
+      anterior = saved;
+      localStorage.setItem(OLD_KEY, JSON.stringify(saved));
+      localStorage.removeItem(KEY);
+    }
   } catch (e) { /* nada guardado */ }
   book.querySelectorAll('img.stk').forEach((img) => {
     const m = img.getAttribute('src').match(/stickers\/([\w-]+)\.webp/);
@@ -45,6 +58,12 @@
   };
 
   /* ---------- panel ---------- */
+  if (anterior) {
+    const note = document.createElement('p');
+    note.className = 'ed-note';
+    note.textContent = 'La libreta tiene páginas nuevas. Tus cambios anteriores están a salvo: toca "Descargar cambios" y mándame el archivo para integrarlos.';
+    ed.querySelector('p')?.after(note);
+  }
   edbtn.addEventListener('click', () => {
     const open = !ed.classList.contains('open');
     ed.classList.toggle('open', open);
@@ -254,7 +273,7 @@
   }
   function save(show) {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ v: 1, book: cleanBook().innerHTML }));
+      localStorage.setItem(KEY, JSON.stringify({ v: 1, layout: LAYOUT, book: cleanBook().innerHTML }));
       if (show) msg('Guardado en este navegador');
     } catch (err) {
       msg('No se pudo guardar aquí (sin espacio o sin permiso). Usa "Copiar página".');
@@ -288,7 +307,7 @@
     save(false);
     let estilo = null;
     try { estilo = JSON.parse(localStorage.getItem('libreta-estilo-v1') || 'null'); } catch (err) {}
-    const data = JSON.stringify({ v: 1, fecha: new Date().toISOString(), book: cleanBook().innerHTML, estilo });
+    const data = JSON.stringify({ v: 1, fecha: new Date().toISOString(), layout: LAYOUT, book: cleanBook().innerHTML, estilo, anterior });
     const blob = new Blob([data], { type: 'application/json' });
     try {
       const a = document.createElement('a');
