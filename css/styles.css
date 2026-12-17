@@ -80,31 +80,20 @@ button { font: inherit; cursor: pointer; }
   color: var(--deep);
 }
 .toolbar__group { display: flex; gap: 10px; }
-/* título: recorte de papel pegado sobre el collage, con el nombre a mano */
-.toolbar__title { text-align: center; line-height: 1; position: relative; padding: 10px 26px 12px; isolation: isolate; transform: rotate(-1.2deg); }
-.toolbar__title::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: #f6f2e8;
-  clip-path: var(--torn);
-}
-.toolbar__title::after {
-  content: ""; position: absolute; inset: 0; z-index: -2;
-  background: rgba(0, 0, 0, 0.22);
-  transform: translate(1px, 3px);
-  clip-path: var(--torn);
-}
-.toolbar__title {
-  --torn: polygon(0% 1.6%, 3% 3.3%, 6% 2.7%, 10% 0.3%, 14% 0.2%, 18% 0.3%, 21% 2.1%, 26% 0.6%, 29% 3.1%, 35% 2.9%, 39% 4.9%, 42% 4.3%, 45% 0.7%, 48% 1.5%, 53% 0.9%, 58% 3.2%, 62% 2.7%, 65% 0.3%, 68% 3.4%, 72% 1.6%, 76% 2.3%, 80% 4.0%, 85% 1.2%, 89% 2.6%, 95% 3.6%, 98% 4.9%, 100% 1.7%, 98.9% 25%, 99.8% 50%, 99.3% 75%, 100% 99.8%, 95% 95.4%, 91% 94.7%, 87% 95.8%, 82% 96.5%, 78% 95.0%, 73% 97.2%, 68% 99.6%, 63% 96.1%, 57% 95.1%, 53% 97.7%, 48% 99.9%, 44% 99.0%, 41% 99.6%, 36% 99.2%, 33% 97.7%, 27% 99.5%, 23% 96.7%, 18% 95.1%, 12% 98.3%, 8% 97.8%, 3% 94.3%, 0% 99.3%, 0.3% 75%, 0.4% 50%, 0.7% 25%);
-}
+/* título: nombre a mano con borde blanco de sticker para leerse sobre el collage */
+.toolbar__title { text-align: center; line-height: 1; }
 .toolbar__title h1 {
   margin: 0; font-family: var(--hand); font-weight: 400;
   font-size: 2.6rem; letter-spacing: 0.01em; color: var(--ink);
+  text-shadow: 2px 0px 0 #f7f4ec, -2px 0px 0 #f7f4ec, 0px 2px 0 #f7f4ec, 0px -2px 0 #f7f4ec, 1.5px 1.5px 0 #f7f4ec, -1.5px 1.5px 0 #f7f4ec, 1.5px -1.5px 0 #f7f4ec, -1.5px -1.5px 0 #f7f4ec, 0 3px 6px rgba(0, 0, 0, 0.35);
 }
 .toolbar__title p {
-  margin: 4px 0 0; font-family: var(--sans); font-size: 0.68rem; font-weight: 600;
-  letter-spacing: 0.42em; text-transform: uppercase; padding-left: 0.42em;
-  color: var(--red);
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  display: inline-block; margin: 6px 0 0; padding: 3px 8px 3px calc(8px + 0.42em);
+  font-family: var(--sans); font-size: 0.66rem; font-weight: 600;
+  letter-spacing: 0.42em; text-transform: uppercase;
+  color: #f7f4ec; background: var(--ink);
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 /* título de píxeles (js/titulo-pixel.js): el canvas dibuja el nombre */
@@ -141,7 +130,8 @@ button { font: inherit; cursor: pointer; }
 .pager {
   display: flex; align-items: center; gap: 14px;
   color: #fff; font-size: 0.75rem;
-  background: rgba(18, 58, 46, 0.82);
+  background: rgba(28, 27, 24, 0.86);
+  background: color-mix(in srgb, var(--deep) 86%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   padding: 6px 8px; border-radius: var(--btn-r2);
@@ -222,8 +212,8 @@ button { font: inherit; cursor: pointer; }
   left: var(--x, 50%); top: var(--y, 85%);
   transform: translate(-50%, -50%) rotate(var(--r, -2deg));
   background: var(--paper);
-  padding: 0.7em 1.2em 0.6em;
-  border-radius: 4px;
+  padding: 0.75em 1.3em 0.65em;
+  border-radius: 2px;
   text-align: center;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
   display: flex; flex-direction: column; gap: 2px;
@@ -233,7 +223,13 @@ button { font: inherit; cursor: pointer; }
 }
 .cover__label .mono { font-size: 0.7em; color: var(--ink-soft); text-transform: uppercase; }
 .cover__label strong { font-size: 1.5em; letter-spacing: -0.02em; }
-.cover__label .hand { font-size: 1.45em; color: var(--red); }
+.cover__label .hand { font-size: 1.9em; line-height: 1; color: var(--red); }
+.cover__label::before { /* cinta que lo sostiene */
+  content: ""; position: absolute; left: 50%; top: -0.7em; width: 3.6em; height: 1.3em;
+  transform: translateX(-50%) rotate(3deg);
+  background: rgba(247, 210, 62, 0.75);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
 .cover__elastic {
   position: absolute; top: 0; bottom: 0; right: 9%;
   width: 3.2%;
@@ -709,3 +705,49 @@ body.x-stats .stats div { background: none; box-shadow: none; transform: none; b
   .visor__scroll, .visor__scroll img { max-height: calc(100svh - 170px); }
 }
 @media (prefers-reduced-motion: reduce) { .visor, .visor.is-on .visor__fig { transition: none; animation: none; } }
+
+/* ---------- estilos del paso de página (panel: Paso de página) ---------- */
+.pager__mid { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pager__prog { display: none; position: relative; width: 100%; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+.pager__prog i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--prog, 0)); background: currentColor; transition: transform 0.6s; }
+
+/* cinta: la etiqueta escrita a mano sobre un pedazo de cinta, flechas de tinta */
+body.pager-cinta .pager { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink); gap: 6px; }
+body.pager-cinta .pager .mono {
+  font-family: var(--hand); font-size: 1.35rem; font-weight: 400; letter-spacing: 0; text-transform: none;
+  padding: 0.15em 1em 0.2em; min-width: 9em;
+  background: rgba(247, 222, 120, 0.88); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+  transform: rotate(-1.5deg);
+  clip-path: polygon(0 8%, 3% 0, 97% 4%, 100% 0, 99% 92%, 100% 100%, 2% 96%, 0 100%);
+}
+body.pager-cinta .pager .round { background: rgba(247, 244, 236, 0.92); color: var(--ink); border-color: transparent; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+
+/* a los lados: flechas grandes junto a la libreta y el número escrito abajo */
+body.pager-lados .pager { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; }
+body.pager-lados .pager .mono {
+  font-family: var(--hand); font-size: 1.3rem; font-weight: 400; letter-spacing: 0; text-transform: none;
+  color: var(--ink); background: #f7f4ec; padding: 0.1em 0.9em 0.15em; min-width: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); transform: rotate(1deg);
+}
+body.pager-lados .pager .round {
+  position: fixed; top: 50%; width: 54px; height: 54px; margin-top: -27px;
+  background: rgba(247, 244, 236, 0.95); color: var(--ink); border-color: transparent; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+body.pager-lados .pager .round svg { width: 24px; height: 24px; }
+body.pager-lados #prev { left: max(16px, calc(50% - var(--pw) - 84px)); }
+body.pager-lados #next { right: max(16px, calc(50% - var(--pw) - 84px)); }
+body.pager-lados .pager .round:disabled { opacity: 0; pointer-events: none; }
+
+/* progreso: barra fina que avanza con la libreta */
+body.pager-progreso .pager { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink); padding: 0; gap: 12px; }
+body.pager-progreso .pager__prog { display: block; height: 4px; background: rgba(28, 27, 24, 0.18); }
+body.pager-progreso .pager__prog i { background: var(--red); }
+body.pager-progreso .pager .mono { color: var(--ink); text-shadow: 0 0 6px #f7f4ec, 0 0 2px #f7f4ec; }
+body.pager-progreso .pager__mid { padding: 6px 14px; background: rgba(247, 244, 236, 0.9); border-radius: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+body.pager-progreso .pager .mono { text-shadow: none; }
+body.pager-progreso .pager .round { background: rgba(247, 244, 236, 0.92); color: var(--ink); border-color: transparent; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+
+@media (max-width: 760px) {
+  body.pager-lados .pager .round { position: static; margin: 0; width: 40px; height: 40px; }
+  body.pager-cinta .pager .mono { font-size: 1.1rem; min-width: 7em; }
+}

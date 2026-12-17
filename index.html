@@ -48,8 +48,7 @@
         <div class="face front cover" id="cover">
           <img class="cover__photo" src="assets/img/portada.webp" alt="Portada de la libreta de Irving, negra y llena de stickers">
           <div class="cover__label" style="--x:50%;--y:85%;--r:-2deg">
-            <span class="mono">Portafolio · v1.0</span>
-            <strong>Irving del Carmen</strong>
+            <span class="mono">Portafolio · 2026</span>
             <span class="hand">toca para abrir ↗</span>
           </div>
           <div class="cover__elastic" aria-hidden="true"></div>
@@ -488,7 +487,7 @@
 
     <nav class="pager" aria-label="Navegación de páginas">
       <button class="round round--sm" id="prev" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
-      <span class="mono" id="pagerLabel">Portada</span>
+      <span class="pager__mid"><span class="mono" id="pagerLabel">Portada</span><span class="pager__prog" aria-hidden="true"><i></i></span></span>
       <button class="round round--sm" id="next" type="button" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
     </nav>
   </main>
@@ -558,6 +557,13 @@
       <label class="tg tg--sm">Sonido al abrir y cerrar la libreta<input type="checkbox" id="stTapa"></label>
       <label class="rng">Volumen <input type="range" id="stVol" min="0" max="100" step="5"></label>
       <button type="button" class="mini" id="stProbar">▶ Probar sonido</button>
+      <b>Paso de página</b>
+      <div class="seg" id="stPager" role="radiogroup" aria-label="Estilo del paso de página">
+        <button type="button" data-v="barra">Barra</button>
+        <button type="button" data-v="cinta">Cinta</button>
+        <button type="button" data-v="lados">A los lados</button>
+        <button type="button" data-v="progreso">Progreso</button>
+      </div>
       <b>Cursor</b>
       <div class="seg" id="stCursor" role="radiogroup" aria-label="Cursor">
         <button type="button" data-v="lapiz"><img src="assets/cursors/lapiz.svg" alt="">Lápiz</button>

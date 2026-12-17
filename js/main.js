@@ -97,6 +97,8 @@
   }
 
   function bookState() {
+    const pager = prevBtn.parentElement;
+    pager.style.setProperty('--prog', mobile.matches ? mp / LAST : spread / N);
     book.dataset.spread = spread;
     book.classList.toggle('is-open', spread > 0 && spread < N);
     book.classList.toggle('is-end', spread === N);

@@ -73,7 +73,7 @@
     ['sonido', 'Sonido al pasar página', 'Hay quien navega con audio y se sorprende.', 'Dejar con volumen bajo: son grabaciones reales y discretas.'],
   ];
 
-  const DEFAULT = { vars: {}, fonts: {}, fondo: 'collage', sonido: 'hoja', tapa: true, volumen: 45, cursor: 'lapiz', forma: 'redondos', off: [] };
+  const DEFAULT = { vars: {}, fonts: {}, fondo: 'collage', sonido: 'hoja', tapa: true, volumen: 45, cursor: 'lapiz', pager: 'barra', forma: 'redondos', off: [] };
   let st = { ...DEFAULT };
   try { st = { ...DEFAULT, ...(JSON.parse(localStorage.getItem(KEY) || 'null') || {}) }; } catch (e) {}
   // los sonidos sintéticos de antes se cambian por la grabación de hoja
@@ -105,6 +105,8 @@
     });
     body.classList.remove('fondo-liso', 'fondo-acuarela', 'fondo-collage');
     body.classList.add(`fondo-${st.fondo}`);
+    body.classList.remove('pager-barra', 'pager-cinta', 'pager-lados', 'pager-progreso');
+    body.classList.add(`pager-${st.pager}`);
     body.classList.remove('btn-redondos', 'btn-suaves', 'btn-rectos');
     body.classList.add(`btn-${st.forma}`);
     body.classList.remove('cur-lapiz', 'cur-tinta');
@@ -182,6 +184,7 @@
   seg('#stCursor', 'cursor');
   seg('#stForma', 'forma');
   seg('#stFondo', 'fondo');
+  seg('#stPager', 'pager');
   $('#stTapa').checked = st.tapa;
   $('#stTapa').addEventListener('change', (e) => { st.tapa = e.target.checked; save(); });
   $('#stVol').value = st.volumen;

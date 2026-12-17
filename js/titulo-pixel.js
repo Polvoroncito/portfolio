@@ -30,6 +30,7 @@
 
   let W = 0, H = 0, cell = 2, dpr = 1, n = 0, time = 0, raf = 0, visible = true;
   let px, py, spark, seed, lit, phase;
+  let rim = null; // borde blanco tipo sticker, dibujado una vez
   let ink = '#1d1d1b', hot = '#d9442e', glow = '29,78,216';
   let pointer = false, rawX = 0, rawY = 0, lx = 0, ly = 0, speed = 0;
 
@@ -96,6 +97,17 @@
     px = new Float32Array(X); py = new Float32Array(Y);
     spark = new Uint8Array(SP); seed = new Float32Array(SE); phase = new Float32Array(PH);
     lit = new Float32Array(n);
+    // borde blanco de sticker: cada cuadrito agrandado, con sombra suave
+    rim = document.createElement('canvas');
+    rim.width = canvas.width; rim.height = canvas.height;
+    const rc = rim.getContext('2d');
+    rc.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const path = new Path2D();
+    const big = cell * 2.6;
+    for (let i = 0; i < n; i++) path.rect(px[i] - big / 2, py[i] - big / 2, big, big);
+    rc.shadowColor = 'rgba(0,0,0,0.35)'; rc.shadowBlur = 6; rc.shadowOffsetY = 2;
+    rc.fillStyle = '#f7f4ec';
+    rc.fill(path);
     h1.classList.add('px-on');
     if (reduced.matches || off()) still();
   }
@@ -109,6 +121,7 @@
 
   function frame(now) {
     ctx.clearRect(0, 0, W, H);
+    if (rim) ctx.drawImage(rim, 0, 0, W, H);
     time += 0.02;
     const T = time;
     const ox = lx, oy = ly;
@@ -173,6 +186,7 @@
   function still() {
     stop();
     ctx.clearRect(0, 0, W, H);
+    if (rim) ctx.drawImage(rim, 0, 0, W, H);
     const p = new Path2D();
     const s = cell * 0.78;
     for (let i = 0; i < n; i++) p.rect(px[i] - s / 2, py[i] - s / 2, s, s);
