@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irving del Carmen · Portafolio</title>
+  <meta name="description" content="Portafolio de Irving del Carmen, marketer y creador de contenido para redes sociales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="scene" id="scene">
+
+    <header class="toolbar">
+      <div class="toolbar__group">
+        <button class="round" id="btnClose" type="button" aria-label="Cerrar libreta" title="Cerrar libreta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg>
+        </button>
+        <button class="round" id="btnIndex" type="button" aria-label="Ir al índice" title="Índice">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+        </button>
+      </div>
+      <div class="toolbar__title">
+        <h1>Irving del Carmen</h1>
+        <p><span class="dot"></span> Marketer y creador de contenido</p>
+      </div>
+      <div class="toolbar__group">
+        <a class="round" href="#contacto" data-go="contacto" aria-label="Contacto" title="Contacto">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- ===================== LIBRETA ===================== -->
+    <div class="book" id="book" data-spread="0">
+
+      <!-- Hoja 0: portada / Inicio -->
+      <section class="leaf">
+        <div class="face front cover" id="cover">
+          <img class="cover__photo" src="assets/img/portada.webp" alt="Portada de la libreta de Irving, negra y llena de stickers">
+          <div class="cover__label">
+            <span class="mono">Portafolio · v1.0</span>
+            <strong>Irving del Carmen</strong>
+            <span class="hand">toca para abrir ↗</span>
+          </div>
+          <div class="cover__elastic" aria-hidden="true"></div>
+        </div>
+        <div class="face back page page--left" id="inicio" data-section="inicio">
+          <div class="page__head"><span>DIC '26</span><span>INICIO</span><span>@POLVORONDEFRESA</span></div>
+          <div class="page__body">
+            <p class="hand hand--lg">Hola, soy</p>
+            <h2 class="display">Irving<br>del Carmen.</h2>
+            <p class="lead">Marketer y creador de contenido para redes sociales. Diseño piezas que se ven bien <em>y</em> venden.</p>
+            <div class="sticky-note">
+              <span class="tape"></span>
+              <p class="hand">+3 años creando estrategia, contenido y diseño para marcas.</p>
+            </div>
+            <div class="cta">
+              <button class="btn btn--ink" type="button" data-go="proyectos">Ver proyectos</button>
+              <button class="btn" type="button" data-go="contacto">Contáctame</button>
+            </div>
+            <a class="link-cv" href="assets/cv-irving-del-carmen.pdf" download>↓ Descargar CV</a>
+          </div>
+          <span class="page__num">1</span>
+        </div>
+      </section>
+
+      <!-- Hoja 1: Índice / Sobre mí -->
+      <section class="leaf">
+        <div class="face front page page--right" data-section="indice">
+          <div class="page__head"><span>ÍNDICE</span><span></span><span>PÁG. 2</span></div>
+          <div class="page__body">
+            <p class="hand hand--lg">¿Qué hay en esta libreta?</p>
+            <ol class="toc">
+              <li><a href="#sobre-mi" data-go="sobre-mi"><span>Sobre mí</span><i></i><b>3</b></a></li>
+              <li><a href="#habilidades" data-go="habilidades"><span>Habilidades y herramientas</span><i></i><b>4</b></a></li>
+              <li><a href="#proyectos" data-go="proyectos"><span>Proyectos</span><i></i><b>5</b></a></li>
+              <li><a href="#experiencia" data-go="experiencia"><span>Experiencia</span><i></i><b>7</b></a></li>
+              <li><a href="#certificaciones" data-go="certificaciones"><span>Certificaciones</span><i></i><b>8</b></a></li>
+              <li><a href="#contacto" data-go="contacto"><span>Contacto</span><i></i><b>9</b></a></li>
+            </ol>
+            <div class="doodle-arrow hand">pasa la página →</div>
+            <span class="sticker sticker--smile" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle class="i" cx="36" cy="40" r="5"/><circle class="i" cx="64" cy="40" r="5"/><path class="i" d="M28 58c8 16 36 16 44 0" fill="none" stroke-width="6" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+          <span class="page__num">2</span>
+        </div>
+        <div class="face back page page--left" id="sobre-mi" data-section="sobre-mi">
+          <div class="page__head"><span>SOBRE MÍ</span><span></span><span>PÁG. 3</span></div>
+          <div class="page__body profile">
+            <p class="mono profile__kicker">Conoce al equipo (de uno)</p>
+            <figure class="polaroid">
+              <span class="clip" aria-hidden="true"></span>
+              <img src="assets/img/sobre-mi.webp" alt="Foto de Irving del Carmen">
+            </figure>
+            <dl class="form form--short">
+              <div><dt>Nombre</dt><dd>Irving del Carmen</dd></div>
+              <div><dt>Rol</dt><dd>Marketer + contenido</dd></div>
+              <div><dt>Base</dt><dd>Campeche, MX</dd></div>
+            </dl>
+            <div class="chips hand"><span class="cloud">diseño</span><span>copy</span><span>estrategia</span></div>
+            <dl class="form">
+              <div><dt>Estudié</dt><dd>Mercadotecnia y Neg. Internacionales · UADY</dd></div>
+              <div><dt>Idiomas</dt><dd>Español nativo · Inglés</dd></div>
+              <div><dt>En mi tiempo libre</dt><dd>Ilustración digital</dd></div>
+              <div><dt>Hiperfijación actual</dt><dd>[ pendiente ]</dd></div>
+            </dl>
+          </div>
+          <span class="page__num">3</span>
+        </div>
+      </section>
+
+      <!-- Hoja 2: Habilidades / Proyectos 1 -->
+      <section class="leaf">
+        <div class="face front page page--right" id="habilidades" data-section="habilidades">
+          <div class="page__head"><span>HABILIDADES</span><span></span><span>PÁG. 4</span></div>
+          <div class="page__body">
+            <h2 class="title">Habilidades <span class="hand">&amp; herramientas</span></h2>
+            <ul class="skills hand">
+              <li>Estrategia de contenido</li>
+              <li>Diseño para redes sociales</li>
+              <li>Copy y blogs</li>
+              <li>Campañas de marketing</li>
+              <li>Identidad de marca</li>
+              <li>Inbound marketing</li>
+              <li>IA aplicada al flujo creativo</li>
+            </ul>
+            <p class="mono small">Mi stack ↓</p>
+            <div class="stack">
+              <span class="tool" style="--c:#FF7A59"><i class="ic-hubspot"></i>HubSpot</span>
+              <span class="tool" style="--c:#0467DF"><i class="ic-meta"></i>Meta Business</span>
+              <span class="tool tool--text" style="--c:#31A8FF"><b>Ps</b>Photoshop</span>
+              <span class="tool tool--text" style="--c:#7D2AE8"><b>C</b>Canva</span>
+              <span class="tool tool--text" style="--c:#D83B01"><b>M</b>Microsoft 365</span>
+              <span class="tool" style="--c:#4285F4"><i class="ic-google"></i>Google</span>
+              <span class="tool" style="--c:#FF0069"><i class="ic-instagram"></i>Instagram</span>
+            </div>
+          </div>
+          <span class="page__num">4</span>
+        </div>
+        <div class="face back page page--left" id="proyectos" data-section="proyectos">
+          <div class="page__head"><span>PROYECTOS</span><span></span><span>PÁG. 5</span></div>
+          <div class="page__body">
+            <h2 class="title">Proyectos.</h2>
+            <p class="hand note-inline">cada caso: reto → qué hice → resultado</p>
+            <div class="collage">
+              <article class="card card--a">
+                <span class="tape"></span>
+                <img src="assets/img/proyectos/carrusel-1.webp" alt="Carrusel de Instagram para Instrumental">
+                <h3>Carruseles · Instrumental</h3>
+                <p class="mono small">[resultado]</p>
+              </article>
+              <article class="card card--b">
+                <span class="tape tape--pink"></span>
+                <img src="assets/img/proyectos/post-1.webp" alt="Publicación 1:1 sobre HubSpot">
+                <h3>Posts 1:1 · HubSpot</h3>
+                <p class="mono small">[métrica]</p>
+              </article>
+              <article class="card card--c">
+                <span class="tape"></span>
+                <img src="assets/img/proyectos/post-4.webp" alt="Publicación para Alameda Cosmetics">
+                <h3>Alameda Cosmetics</h3>
+                <p class="mono small">[métrica]</p>
+              </article>
+            </div>
+          </div>
+          <span class="page__num">5</span>
+        </div>
+      </section>
+
+      <!-- Hoja 3: Proyectos 2 / Experiencia -->
+      <section class="leaf">
+        <div class="face front page page--right" data-section="proyectos">
+          <div class="page__head"><span>PROYECTOS</span><span></span><span>PÁG. 6</span></div>
+          <div class="page__body">
+            <div class="collage collage--2">
+              <article class="card card--d">
+                <span class="tape"></span>
+                <img src="assets/img/proyectos/vertical-1.webp" alt="Publicación vertical con degradado">
+                <h3>Posts verticales</h3>
+              </article>
+              <article class="card card--e">
+                <span class="tape tape--pink"></span>
+                <img src="assets/img/proyectos/story-2.webp" alt="Story de Instagram">
+                <h3>Stories</h3>
+              </article>
+              <article class="card card--f">
+                <span class="tape"></span>
+                <img src="assets/img/proyectos/ilus-1.webp" alt="Ilustración digital de retrato">
+                <h3>Ilustración</h3>
+              </article>
+              <article class="card card--g">
+                <span class="tape tape--pink"></span>
+                <img src="assets/img/proyectos/reel.webp" alt="Portada del demo reel">
+                <h3>Demo reel ▶</h3>
+              </article>
+            </div>
+          </div>
+          <span class="page__num">6</span>
+        </div>
+        <div class="face back page page--left" id="experiencia" data-section="experiencia">
+          <div class="page__head"><span>EXPERIENCIA</span><span></span><span>PÁG. 7</span></div>
+          <div class="page__body">
+            <h2 class="title">Experiencia.</h2>
+            <ol class="timeline">
+              <li>
+                <p class="mono small">Jun 2022 → Nov 2023</p>
+                <h3>Instrumental</h3>
+                <p class="hand role">Inbound Marketing &amp; Content Specialist</p>
+                <p>Planeé y ejecuté la estrategia de contenido, gestioné las redes oficiales y escribí copy y blogs. Aumentó el tráfico orgánico en redes.</p>
+              </li>
+              <li>
+                <p class="mono small">Dic 2020 → Jun 2022</p>
+                <h3>Hint</h3>
+                <p class="hand role">Creativo Jr. (pasantía)</p>
+                <p>Campañas publicitarias para distintos sectores, proyectos creativos y redacción de blogs.</p>
+              </li>
+              <li class="timeline__todo">
+                <p class="mono small">[fecha]</p>
+                <h3>[Siguiente experiencia]</h3>
+              </li>
+            </ol>
+          </div>
+          <span class="page__num">7</span>
+        </div>
+      </section>
+
+      <!-- Hoja 4: Certificaciones / Contacto -->
+      <section class="leaf">
+        <div class="face front page page--right" id="certificaciones" data-section="certificaciones">
+          <div class="page__head"><span>CERTIFICACIONES</span><span></span><span>PÁG. 8</span></div>
+          <div class="page__body">
+            <h2 class="title">Certificaciones.</h2>
+            <p class="hand note-inline">todas de HubSpot Academy</p>
+            <ul class="badges">
+              <li><b>Software de marketing</b><span class="mono">nov 2022</span></li>
+              <li><b>Contextual Marketing</b><span class="mono">nov 2022</span></li>
+              <li><b>CMS Hub para marketers</b><span class="mono">nov 2022</span></li>
+              <li><b>Social Media Marketing</b><span class="mono">ago 2022</span></li>
+              <li><b>Inbound Marketing</b><span class="mono">mar 2022</span></li>
+              <li><b>Marketing de Contenidos</b><span class="mono">mar 2022</span></li>
+              <li><b>Digital Marketing</b><span class="mono">ene 2022</span></li>
+            </ul>
+          </div>
+          <span class="page__num">8</span>
+        </div>
+        <div class="face back page page--left" id="contacto" data-section="contacto">
+          <div class="page__head"><span>CONTACTO</span><span></span><span>PÁG. 9</span></div>
+          <div class="page__body contact">
+            <h2 class="display display--sm">¿Hacemos<br>algo juntos?</h2>
+            <p class="lead">Escríbeme y platicamos de tu marca.</p>
+            <ul class="contact__list">
+              <li><span class="mono">Correo</span><a href="mailto:vinggjimenez@gmail.com">vinggjimenez@gmail.com</a></li>
+              <li><span class="mono">Instagram</span><a href="https://instagram.com/polvorondefresa" target="_blank" rel="noopener">@polvorondefresa</a></li>
+              <li><span class="mono">LinkedIn</span><a href="#" target="_blank" rel="noopener">Irving del Carmen</a></li>
+              <li><span class="mono">Base</span><span>Campeche, México</span></li>
+            </ul>
+            <a class="btn btn--ink" href="mailto:vinggjimenez@gmail.com">Mandar correo</a>
+            <div class="stamp hand" aria-hidden="true">¡gracias por<br>leer!</div>
+          </div>
+          <span class="page__num">9</span>
+        </div>
+      </section>
+
+      <!-- Hoja 5: cierre / contraportada -->
+      <section class="leaf">
+        <div class="face front page page--right" data-section="cierre">
+          <div class="page__head"><span>NOTAS</span><span></span><span>PÁG. 10</span></div>
+          <div class="page__body closing">
+            <p class="hand hand--lg">Esta página se queda en blanco a propósito…</p>
+            <p class="hand">…para lo que sigue.</p>
+            <a class="link-cv" href="assets/cv-irving-del-carmen.pdf" download>↓ Descargar CV</a>
+          </div>
+          <span class="page__num">10</span>
+        </div>
+        <div class="face back cover cover--back">
+          <p class="mono">Irving del Carmen · 2026</p>
+        </div>
+      </section>
+
+    </div>
+
+    <nav class="pager" aria-label="Navegación de páginas">
+      <button class="round round--sm" id="prev" type="button" aria-label="Página anterior">←</button>
+      <span class="mono" id="pagerLabel">Portada</span>
+      <button class="round round--sm" id="next" type="button" aria-label="Página siguiente">→</button>
+    </nav>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
