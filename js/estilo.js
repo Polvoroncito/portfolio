@@ -73,7 +73,7 @@
     ['sonido', 'Sonido al pasar página', 'Hay quien navega con audio y se sorprende.', 'Dejar con volumen bajo: son grabaciones reales y discretas.'],
   ];
 
-  const DEFAULT = { vars: {}, fonts: {}, fondo: 'collage', sonido: 'hoja', tapa: true, volumen: 45, cursor: 'lapiz', pager: 'barra', forma: 'redondos', off: [] };
+  const DEFAULT = { vars: {}, fonts: {}, fondo: 'collage', sonido: 'hoja', tapa: true, volumen: 45, cursor: 'lapiz', pager: 'lados', forma: 'redondos', off: [] };
   let st = { ...DEFAULT };
   try { st = { ...DEFAULT, ...(JSON.parse(localStorage.getItem(KEY) || 'null') || {}) }; } catch (e) {}
   // los sonidos sintéticos de antes se cambian por la grabación de hoja
@@ -82,6 +82,8 @@
   if (st.acuarela === false && !st.fondo_v2) st.fondo = 'liso';
   delete st.acuarela;
   st.fondo_v2 = 1;
+  // estilo elegido para el paso de página: flechas a los lados
+  if (!st.pager_v2) { st.pager = 'lados'; st.pager_v2 = 1; }
 
   /* ---------- aplicar ---------- */
   function loadFont(q) {
