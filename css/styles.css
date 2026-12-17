@@ -365,7 +365,7 @@ body:not(.x-hover) .btn:hover { transform: translate(-1px, -1px); box-shadow: 2p
   background-image: url(../assets/img/clip-back.svg);
   filter: drop-shadow(0.5px 1px 0.6px rgba(0, 0, 0, 0.3));
 }
-.form { margin: 0; border: 1.2px solid var(--ink); background: rgba(255, 255, 255, 0.6); }
+.form { margin: 0; border: 1.2px solid var(--ink); background: transparent; }
 .form div { padding: 0.3em 0.55em 0.25em; border-top: 1.2px solid var(--ink); }
 .form div:first-child { border-top: 0; }
 .form dt { font-family: var(--mono); font-size: 0.6em; text-transform: uppercase; letter-spacing: 0.06em; }
