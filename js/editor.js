@@ -283,6 +283,28 @@
     }
   });
 
+  // un archivo con todo lo editado (contenido + estilo) para integrarlo al sitio
+  $('#edexport').addEventListener('click', async () => {
+    save(false);
+    let estilo = null;
+    try { estilo = JSON.parse(localStorage.getItem('libreta-estilo-v1') || 'null'); } catch (err) {}
+    const data = JSON.stringify({ v: 1, fecha: new Date().toISOString(), book: cleanBook().innerHTML, estilo });
+    const blob = new Blob([data], { type: 'application/json' });
+    try {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'libreta-cambios.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      msg('Listo: libreta-cambios.json. Súbelo al chat.');
+    } catch (err) {
+      try { await navigator.clipboard.writeText(data); msg('Copiado. Pégalo en un archivo .json y súbelo al chat.'); }
+      catch (e2) { msg('Tu navegador no permitió descargar ni copiar.'); }
+    }
+  });
+
   $('#edcopy').addEventListener('click', async () => {
     const d = document.documentElement.cloneNode(true);
     d.querySelector('#book').replaceWith(cleanBook());
