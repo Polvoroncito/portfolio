@@ -26,6 +26,7 @@
   --hand: "Gate Street", "Comic Sans MS", cursive;
   --mono: "Space Mono", ui-monospace, monospace;
   --sans: "DM Sans", system-ui, sans-serif;
+  --display: var(--sans);
 
   /* tamaño de una página de la libreta */
   --pw: min(40vw, calc((100svh - 190px) / 1.42), 460px);
@@ -240,6 +241,7 @@ button { font: inherit; cursor: pointer; }
 .page--left .page__num { align-self: flex-start; }
 
 /* ---------- tipografía en página ---------- */
+.display, .title, .toolbar__title h1, .job h3, .timeline h3 { font-family: var(--display); }
 .display { font-size: 3.1em; line-height: 0.95; margin: 0.05em 0 0.35em; letter-spacing: -0.035em; font-weight: 800; }
 .display--sm { font-size: 2.5em; }
 .title { font-size: 1.9em; margin: 0 0 0.3em; letter-spacing: -0.03em; font-weight: 800; }
@@ -282,7 +284,7 @@ button { font: inherit; cursor: pointer; }
   text-decoration: none;
   transition: transform 0.15s, box-shadow 0.15s;
 }
-.btn:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--ink); }
+body:not(.x-hover) .btn:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--ink); }
 .btn--ink { background: var(--ink); color: var(--paper); }
 .link-cv {
   display: inline-block; margin-top: 1.2em;
@@ -418,7 +420,7 @@ button { font: inherit; cursor: pointer; }
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s;
 }
-.cats a:hover { transform: translateX(6px); }
+body:not(.x-hover) .cats a:hover { transform: translateX(6px); }
 .cats b { font-family: var(--mono); font-size: 0.75em; }
 .cat-desc { margin: -0.1em 0 1.1em; font-size: 0.92em; line-height: 1.4; color: var(--ink-soft); max-width: 30em; }
 
@@ -440,7 +442,7 @@ button { font: inherit; cursor: pointer; }
 .piece:nth-child(3n+1) { transform: rotate(-2.2deg); }
 .piece:nth-child(3n+2) { transform: rotate(1.8deg); }
 .piece:nth-child(3n) { transform: rotate(-0.8deg); }
-.piece:hover { transform: rotate(0) scale(1.05); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2); z-index: 5; }
+body:not(.x-hover) .piece:hover { transform: rotate(0) scale(1.05); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2); z-index: 5; }
 .piece img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .pieces--vert img { aspect-ratio: 0.8; }
 .pieces--story img, .piece--reel img { aspect-ratio: 0.5625; }
@@ -568,6 +570,32 @@ button { font: inherit; cursor: pointer; }
   .page { font-size: calc(var(--pw) * 0.036); }
   .pager { display: none; }
 }
+
+/* ---------- personalización ---------- */
+body.fondo-liso { background-image: none; }
+
+body.cur-lapiz, body.cur-lapiz .page, body.cur-lapiz .cover { cursor: url(../assets/cursors/lapiz.svg) 7 26, auto; }
+body.cur-lapiz :is(a, button, [data-go], .piece, .stk, select, label) { cursor: url(../assets/cursors/lapiz.svg) 7 26, pointer; }
+body.cur-tinta, body.cur-tinta .page, body.cur-tinta .cover { cursor: url(../assets/cursors/tinta.svg) 10 10, auto; }
+body.cur-tinta :is(a, button, [data-go], .piece, .stk, select, label) { cursor: url(../assets/cursors/tinta.svg) 10 10, pointer; }
+body.editing [contenteditable] { cursor: text; }
+
+/* revisión de slop: cada clase x-* apaga un detalle */
+body.x-inclinacion :is(.piece, .sticky-note, .polaroid, .cats li, .badges li, .tool, .stats div, .doodle-arrow, .note-bottom) { transform: none !important; }
+body.x-cinta .tape { display: none; }
+body.x-libreta3d .book[data-spread="0"] { transform: translateX(-25%); }
+body.x-libreta3d .book.is-open { transform: none; }
+body.x-libreta3d .book.is-end { transform: translateX(25%); }
+body.x-etiquetas :is(.page__head, .profile__kicker, .channels span, .contact__list .mono, .pager .mono, .cover__label .mono) {
+  font-family: var(--sans); text-transform: none; letter-spacing: 0;
+}
+body.x-etiquetas .page__head { font-weight: 600; }
+body.x-notas :is(.doodle-arrow, .note-bottom) { display: none; }
+body.x-vinetas :is(.skills, .job__list) li::marker { content: "• "; color: var(--ink-soft); }
+body.x-hover .piece, body.x-hover .cats a, body.x-hover .btn { transition: none; }
+body.x-sombras .stk { filter: none; }
+body.x-sombras .piece { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
+body.x-stats .stats div { background: none; box-shadow: none; transform: none; border-top: 1.5px solid var(--ink); padding-left: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --flip: 0.01s; }

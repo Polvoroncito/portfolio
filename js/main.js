@@ -29,57 +29,62 @@
     try { localStorage.setItem('libreta-sonido', on ? 'on' : 'off'); } catch (e) {}
   }
 
+  function noiseBuffer(dur, crackles) {
+    const len = Math.floor(ctx.sampleRate * dur);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i++) {
+      // ruido café (más grave y redondo que el blanco)
+      const white = Math.random() * 2 - 1;
+      last = (last + 0.035 * white) / 1.035;
+      const crackle = crackles && Math.random() < crackles ? (Math.random() * 2 - 1) * 0.8 : 0;
+      d[i] = last * 3.2 + crackle;
+    }
+    return buf;
+  }
+
+  // tres variantes: suave (por defecto), papel y pluma
   function pageSound(delay = 0) {
-    if (!soundOn) return;
+    const est = window.libretaEstilo || { sonido: 'suave', volumen: 0.45 };
+    if (!soundOn || est.sonido === 'off' || est.volumen <= 0) return;
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
       if (ctx.state === 'suspended') ctx.resume();
       const t0 = ctx.currentTime + delay / 1000;
-      const dur = 0.42 + Math.random() * 0.08;
-      const len = Math.floor(ctx.sampleRate * dur);
-      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-      const d = buf.getChannelData(0);
-      // ruido "de papel": blanco con pequeños crujidos
-      for (let i = 0; i < len; i++) {
-        const crackle = Math.random() < 0.004 ? (Math.random() * 2 - 1) * 2.5 : 0;
-        d[i] = (Math.random() * 2 - 1) * 0.6 + crackle;
-      }
+      const vol = est.volumen;
+      const kind = est.sonido;
+      const dur = kind === 'pluma' ? 0.32 : 0.55 + Math.random() * 0.08;
+
       const src = ctx.createBufferSource();
-      src.buffer = buf;
-
-      const bp = ctx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.Q.value = 0.8;
-      bp.frequency.setValueAtTime(900, t0);
-      bp.frequency.exponentialRampToValueAtTime(3800, t0 + dur * 0.55);
-      bp.frequency.exponentialRampToValueAtTime(1400, t0 + dur);
-
-      const hp = ctx.createBiquadFilter();
-      hp.type = 'highpass';
-      hp.frequency.value = 350;
-
+      src.buffer = noiseBuffer(dur, kind === 'papel' ? 0.002 : 0);
+      const f = ctx.createBiquadFilter();
       const g = ctx.createGain();
+      let peak;
+      if (kind === 'papel') {
+        f.type = 'bandpass'; f.Q.value = 0.7;
+        f.frequency.setValueAtTime(800, t0);
+        f.frequency.exponentialRampToValueAtTime(2600, t0 + dur * 0.5);
+        f.frequency.exponentialRampToValueAtTime(1100, t0 + dur);
+        peak = 0.22;
+      } else if (kind === 'pluma') {
+        f.type = 'highpass'; f.Q.value = 0.4;
+        f.frequency.setValueAtTime(2200, t0);
+        f.frequency.exponentialRampToValueAtTime(4200, t0 + dur);
+        peak = 0.08;
+      } else {
+        f.type = 'lowpass'; f.Q.value = 0.3;
+        f.frequency.setValueAtTime(500, t0);
+        f.frequency.exponentialRampToValueAtTime(1500, t0 + dur * 0.45);
+        f.frequency.exponentialRampToValueAtTime(600, t0 + dur);
+        peak = 0.16;
+      }
       g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(0.35, t0 + 0.06);
-      g.gain.setValueAtTime(0.3, t0 + dur * 0.5);
+      g.gain.exponentialRampToValueAtTime(peak * vol, t0 + dur * 0.35);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-
-      src.connect(bp).connect(hp).connect(g).connect(ctx.destination);
+      src.connect(f).connect(g).connect(ctx.destination);
       src.start(t0);
       src.stop(t0 + dur + 0.02);
-
-      // golpecito suave cuando la hoja cae
-      const o = ctx.createOscillator();
-      const og = ctx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(140, t0 + dur * 0.85);
-      o.frequency.exponentialRampToValueAtTime(60, t0 + dur + 0.08);
-      og.gain.setValueAtTime(0.0001, t0 + dur * 0.85);
-      og.gain.exponentialRampToValueAtTime(0.12, t0 + dur * 0.88);
-      og.gain.exponentialRampToValueAtTime(0.0001, t0 + dur + 0.1);
-      o.connect(og).connect(ctx.destination);
-      o.start(t0 + dur * 0.85);
-      o.stop(t0 + dur + 0.12);
     } catch (e) { /* sin audio, sin problema */ }
   }
 
@@ -134,7 +139,7 @@
       timers.push(setTimeout(() => flipLeaf(i, forward), k * STAGGER));
     });
     // al saltar varias hojas suenan hasta 4 pasadas
-    steps.slice(0, 4).forEach((_, k) => pageSound(k * STAGGER));
+    steps.slice(0, 3).forEach((_, k) => pageSound(k * STAGGER * 1.6));
     spread = target;
     bookState();
   }
@@ -162,7 +167,7 @@
     if (spread > 0) out.push(leaves[spread - 1].querySelector('.back'));
     return out;
   }
-  window.libreta = { goTo, goToSection, visiblePages, get spread() { return spread; } };
+  window.libreta = { goTo, goToSection, visiblePages, pageSound, get spread() { return spread; } };
 
   /* ---------- eventos ---------- */
   prevBtn.addEventListener('click', () => goTo(spread - 1));

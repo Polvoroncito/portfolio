@@ -242,11 +242,12 @@
     const b = e.currentTarget;
     if (b.dataset.c) {
       try { localStorage.removeItem(KEY); } catch (err) {}
+      window.libretaEstilo?.reset();
       location.reload();
     } else {
       b.dataset.c = 1;
       b.textContent = '¿Seguro? Toca otra vez';
-      setTimeout(() => { delete b.dataset.c; b.textContent = 'Restablecer'; }, 3500);
+      setTimeout(() => { delete b.dataset.c; b.textContent = 'Restablecer todo'; }, 3500);
     }
   });
 

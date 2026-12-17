@@ -394,34 +394,75 @@
   <div class="ed" id="ed" role="dialog" aria-label="Editor de la libreta">
     <h4>Editar libreta</h4>
     <p>Los cambios se guardan solo en este navegador. Usa "Copiar página" para mandármelos y subirlos al sitio.</p>
-    <label class="tg">Modo edición<input type="checkbox" id="edon"></label>
-    <p id="edhint" class="hint" hidden>Toca un texto para escribir y una foto para cambiarla. Arrastra los stickers para moverlos y toca uno para girarlo o quitarlo. En las páginas de proyectos aparece "+ Agregar pieza".</p>
 
-    <b>Stickers</b>
-    <p class="sub">Toca uno para pegarlo en la página que estás viendo.</p>
-    <div class="tray" id="tray"></div>
-
-    <div class="selbox" id="selbox" hidden>
-      <b id="selname">Seleccionado</b>
-      <div class="acts">
-        <button type="button" data-act="rotl" aria-label="Girar a la izquierda">↺</button>
-        <button type="button" data-act="rotr" aria-label="Girar a la derecha">↻</button>
-        <button type="button" data-act="big" aria-label="Más grande">＋</button>
-        <button type="button" data-act="small" aria-label="Más chico">－</button>
-        <button type="button" data-act="front">Al frente</button>
-        <button type="button" data-act="del" class="danger">Quitar</button>
+    <details class="eds" open>
+      <summary>Contenido</summary>
+      <label class="tg">Modo edición<input type="checkbox" id="edon"></label>
+      <p id="edhint" class="hint" hidden>Toca un texto para escribir y una foto para cambiarla. Arrastra los stickers para moverlos y toca uno para girarlo o quitarlo. En las páginas de proyectos aparece "+ Agregar pieza".</p>
+      <b>Stickers</b>
+      <p class="sub">Toca uno para pegarlo en la página que estás viendo.</p>
+      <div class="tray" id="tray"></div>
+      <div class="selbox" id="selbox" hidden>
+        <b id="selname">Sticker seleccionado</b>
+        <div class="acts">
+          <button type="button" data-act="rotl" aria-label="Girar a la izquierda">↺</button>
+          <button type="button" data-act="rotr" aria-label="Girar a la derecha">↻</button>
+          <button type="button" data-act="big" aria-label="Más grande">＋</button>
+          <button type="button" data-act="small" aria-label="Más chico">－</button>
+          <button type="button" data-act="front">Al frente</button>
+          <button type="button" data-act="del" class="danger">Quitar</button>
+        </div>
       </div>
-    </div>
+    </details>
+
+    <details class="eds">
+      <summary>Colores</summary>
+      <p class="sub">Paletas listas:</p>
+      <div class="pals" id="pals"></div>
+      <div class="sws" id="sws"></div>
+      <label class="tg">Fondo de acuarela<input type="checkbox" id="stAcuarela" checked></label>
+    </details>
+
+    <details class="eds">
+      <summary>Tipografías</summary>
+      <div class="fsel" id="fonts"></div>
+    </details>
+
+    <details class="eds">
+      <summary>Sonido y cursor</summary>
+      <b>Sonido al pasar página</b>
+      <div class="seg" id="stSonido" role="radiogroup" aria-label="Sonido">
+        <button type="button" data-v="suave">Suave</button>
+        <button type="button" data-v="papel">Papel</button>
+        <button type="button" data-v="pluma">Pluma</button>
+        <button type="button" data-v="off">Sin sonido</button>
+      </div>
+      <label class="rng">Volumen <input type="range" id="stVol" min="0" max="100" step="5"></label>
+      <button type="button" class="mini" id="stProbar">▶ Probar sonido</button>
+      <b>Cursor</b>
+      <div class="seg" id="stCursor" role="radiogroup" aria-label="Cursor">
+        <button type="button" data-v="lapiz"><img src="assets/cursors/lapiz.svg" alt="">Lápiz</button>
+        <button type="button" data-v="tinta"><img src="assets/cursors/tinta.svg" alt="">Tinta</button>
+        <button type="button" data-v="normal">Normal</button>
+      </div>
+    </details>
+
+    <details class="eds">
+      <summary>Revisión: ¿esto es slop?</summary>
+      <p class="sub">Detalles decorativos que pueden verse a plantilla o hechos por IA. Apaga el que no te convenza y mira cómo cambia la libreta.</p>
+      <ul class="slop" id="slop"></ul>
+    </details>
 
     <div class="acts acts--main">
       <button class="main" type="button" id="edsave">Guardar</button>
       <button type="button" id="edcopy">Copiar página</button>
-      <button type="button" id="edreset">Restablecer</button>
+      <button type="button" id="edreset">Restablecer todo</button>
     </div>
     <div class="msg" id="edmsg" role="status"></div>
   </div>
   <input type="file" id="edfile" accept="image/*" hidden>
 
+  <script src="js/estilo.js"></script>
   <script src="js/editor.js"></script>
   <script src="js/main.js"></script>
 </body>
