@@ -80,12 +80,19 @@ button { font: inherit; cursor: pointer; }
   color: var(--deep);
 }
 .toolbar__group { display: flex; gap: 10px; }
-.toolbar__title { text-align: center; }
-.toolbar__title h1 { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
-.toolbar__title p { margin: 2px 0 0; font-size: 0.82rem; opacity: 0.75; display: flex; align-items: center; justify-content: center; gap: 6px; }
-.toolbar__title .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
-.toolbar__title { background: rgba(255, 255, 255, 0.55); -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px); padding: 6px 18px 8px; border-radius: 16px; }
+/* título: nombre a mano + "portafolio" pequeño, sin tarjeta */
+.toolbar__title { text-align: center; line-height: 1; }
+.toolbar__title h1 {
+  margin: 0; font-family: var(--hand); font-weight: 400;
+  font-size: 2.3rem; letter-spacing: 0.01em; color: var(--ink);
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.85), 0 0 3px rgba(255, 255, 255, 0.9);
+}
+.toolbar__title p {
+  margin: 4px 0 0; font-family: var(--sans); font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.42em; text-transform: uppercase; padding-left: 0.42em;
+  color: var(--red);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+}
 
 .round {
   -webkit-appearance: none; appearance: none;
@@ -256,7 +263,7 @@ body:not(.editing) .cover:hover .cover__label { transform: translate(-50%, -50%)
 .page--left .page__num { align-self: flex-start; }
 
 /* ---------- tipografía en página ---------- */
-.display, .title, .toolbar__title h1, .job h3, .timeline h3 { font-family: var(--display); }
+.display, .title, .job h3, .timeline h3 { font-family: var(--display); }
 .display { font-size: 3.1em; line-height: 0.95; margin: 0.05em 0 0.35em; letter-spacing: -0.035em; font-weight: 800; }
 .display--sm { font-size: 2.5em; }
 .title { font-size: 1.9em; margin: 0 0 0.3em; letter-spacing: -0.03em; font-weight: 800; }
@@ -575,12 +582,11 @@ body:not(.x-hover) .piece:hover { transform: rotate(0) scale(1.05); box-shadow: 
   body { overflow: auto; }
   .scene { justify-content: flex-start; padding-top: 92px; perspective: none; }
   .toolbar { padding: 12px 12px; }
-  .toolbar__title { padding: 4px 10px 6px; }
   .toolbar__title h1 { white-space: nowrap; }
-  .toolbar__title p { display: none; }
+  .toolbar__title p { font-size: 0.58rem; margin-top: 2px; }
   .toolbar__group { gap: 6px; }
   .round { width: 38px; height: 38px; }
-  .toolbar__title h1 { font-size: 1.2rem; }
+  .toolbar__title h1 { font-size: 1.6rem; }
   .book, .book.is-open, .book.is-end, .book[data-spread="0"] {
     width: var(--pw); height: auto; transform: none;
   }
