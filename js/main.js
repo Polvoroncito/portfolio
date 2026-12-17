@@ -12,10 +12,16 @@
     inicio: 'Inicio', 'sobre-mi': 'Sobre mí', proyectos: 'Proyectos',
     carruseles: 'Carruseles', verticales: 'Verticales', experiencia: 'Experiencia',
     certificaciones: 'Certificaciones', contacto: 'Contacto',
+    indice: 'Índice', habilidades: 'Habilidades', automation: 'Automation',
+    posts: 'Publicaciones', ilustracion: 'Ilustración',
   };
   const editing = () => document.body.classList.contains('editing');
 
   let spread = 0;      // número de hojas volteadas (0 = libreta cerrada)
+  // móvil: una página a la vez. página p = 2·hoja + (trasera ? 1 : 0); 0 = portada
+  let mp = 0;
+  const LAST = N * 2 - 1;
+  const faceAt = (p) => leaves[Math.floor(p / 2)].querySelector(p % 2 ? '.back' : '.front');
   let timers = [];
 
   /* ---------- sonido de página (sintetizado, sin archivos) ---------- */
@@ -84,10 +90,24 @@
     });
   }
 
+  // en móvil la libreta se desliza para centrar la página que toca (izquierda o derecha)
+  function shift() {
+    book.style.transform = mobile.matches ? `translateX(${mp % 2 ? 25 : -25}%)` : '';
+  }
+
   function bookState() {
     book.dataset.spread = spread;
     book.classList.toggle('is-open', spread > 0 && spread < N);
     book.classList.toggle('is-end', spread === N);
+    if (mobile.matches) {
+      prevBtn.disabled = mp === 0;
+      nextBtn.disabled = mp === LAST;
+      const sec = faceAt(mp).dataset.section;
+      label.textContent = mp === 0 ? 'Portada' : mp === LAST ? 'Contraportada' : `${NAMES[sec] || ''} · ${mp}`;
+      shift();
+      return;
+    }
+    shift();
     prevBtn.disabled = spread === 0;
     nextBtn.disabled = spread === N;
     if (spread === 0) label.textContent = 'Portada';
@@ -131,10 +151,23 @@
     bookState();
   }
 
+  // móvil: ir a una página concreta (voltea las hojas que hagan falta y desliza)
+  function goPage(p) {
+    p = Math.max(0, Math.min(LAST, p));
+    if (p === mp) return;
+    mp = p;
+    const s = Math.ceil(p / 2);
+    if (s !== spread) goTo(s);
+    else { play('hoja-corta'); bookState(); } // misma doble página: solo se desliza
+  }
+  const step = (d) => (mobile.matches ? goPage(mp + d) : goTo(spread + d));
+
   function goToSection(name) {
     if (mobile.matches) {
-      const el = document.getElementById(name) || document.querySelector(`[data-section="${name}"]`);
-      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const face = document.getElementById(name)?.closest('.face') || book.querySelector(`.face[data-section="${name}"]`);
+      if (!face) return;
+      const i = leaves.indexOf(face.closest('.leaf'));
+      goPage(i * 2 + (face.classList.contains('back') ? 1 : 0));
       return;
     }
     if (name in sectionSpread) goTo(sectionSpread[name]);
@@ -142,13 +175,7 @@
 
   // páginas visibles ahora (para que el editor sepa dónde pegar un sticker)
   function visiblePages() {
-    if (mobile.matches) {
-      const faces = [...book.querySelectorAll('.face')];
-      const mid = window.innerHeight / 2;
-      faces.sort((a, b) => Math.abs(a.getBoundingClientRect().top + a.offsetHeight / 2 - mid)
-        - Math.abs(b.getBoundingClientRect().top + b.offsetHeight / 2 - mid));
-      return faces.slice(0, 1);
-    }
+    if (mobile.matches) return [faceAt(mp)];
     const out = [];
     if (spread < N) out.push(leaves[spread].querySelector('.front'));
     if (spread > 0) out.push(leaves[spread - 1].querySelector('.back'));
@@ -157,17 +184,17 @@
   window.libreta = { goTo, goToSection, visiblePages, pageSound, get spread() { return spread; } };
 
   /* ---------- eventos ---------- */
-  prevBtn.addEventListener('click', () => goTo(spread - 1));
-  nextBtn.addEventListener('click', () => goTo(spread + 1));
+  prevBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
   soundBtn.addEventListener('click', () => { setSound(!soundOn); if (soundOn) pageSound(); });
   document.getElementById('btnClose').addEventListener('click', () => {
-    if (mobile.matches) window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (mobile.matches) goPage(0);
     else goTo(0);
   });
   document.getElementById('btnIndex').addEventListener('click', () => goToSection('indice'));
   document.getElementById('cover').addEventListener('click', () => {
     if (editing()) return;
-    if (mobile.matches) goToSection('inicio');
+    if (mobile.matches) goPage(1);
     else goTo(1);
   });
 
@@ -179,32 +206,45 @@
     goToSection(el.dataset.go);
   });
 
-  // clic en el borde exterior de una página para pasarla
+  // clic en el borde exterior de una página para pasarla (en móvil, ambos bordes)
   book.addEventListener('click', (e) => {
-    if (mobile.matches || editing() || e.target.closest('a, button, .piece')) return;
+    if (editing() || e.target.closest('a, button, .piece')) return;
     const page = e.target.closest('.page');
     if (!page) return;
     const r = page.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width;
+    if (mobile.matches) {
+      if (x > 0.82) goPage(mp + 1);
+      if (x < 0.18) goPage(mp - 1);
+      return;
+    }
     if (page.classList.contains('page--right') && x > 0.8) goTo(spread + 1);
     if (page.classList.contains('page--left') && x < 0.2) goTo(spread - 1);
   });
 
   document.addEventListener('keydown', (e) => {
-    if (mobile.matches || e.target.isContentEditable || e.target.closest('input, textarea')) return;
-    if (e.key === 'ArrowRight') goTo(spread + 1);
-    if (e.key === 'ArrowLeft') goTo(spread - 1);
-    if (e.key === 'Escape' && !editing()) goTo(0);
+    if (e.target.isContentEditable || e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'Escape' && !editing()) (mobile.matches ? goPage(0) : goTo(0));
   });
 
-  // gesto de deslizar (tablets)
+  // gesto de deslizar (teléfonos y tablets)
   let sx = null;
-  book.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  let sy = null;
+  book.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   book.addEventListener('touchend', (e) => {
-    if (sx === null || mobile.matches || editing()) return;
+    if (sx === null || editing()) return;
     const dx = e.changedTouches[0].clientX - sx;
-    if (Math.abs(dx) > 50) goTo(spread + (dx < 0 ? 1 : -1));
+    const dy = e.changedTouches[0].clientY - sy;
     sx = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
+  });
+
+  // al girar el teléfono o cambiar el tamaño, conserva la página donde ibas
+  mobile.addEventListener('change', () => {
+    if (mobile.matches) mp = spread === 0 ? 0 : spread * 2 - 1;
+    bookState();
   });
 
   setSound(soundOn);

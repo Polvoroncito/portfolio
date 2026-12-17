@@ -581,31 +581,31 @@ body:not(.x-hover) .piece:hover { transform: rotate(0) scale(1.05); box-shadow: 
 .contact__list a { font-weight: 600; text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
 
 
-/* ---------- móvil: la libreta se vuelve una pila de páginas ---------- */
+/* ---------- móvil: una página a la vez; la hoja se voltea y la libreta se desliza ---------- */
 @media (max-width: 760px) {
-  :root { --pw: min(92vw, 460px); }
-  body { overflow: auto; }
-  .scene { justify-content: flex-start; padding-top: 92px; perspective: none; }
+  :root { --pw: min(90vw, calc((100vh - 176px) / 1.42), 460px); }
+  @supports (height: 100svh) {
+    :root { --pw: min(90vw, calc((100svh - 176px) / 1.42), 460px); }
+  }
+  html, body { overflow: hidden; overscroll-behavior: none; }
+  .scene { padding: 76px 0 16px; gap: 14px; perspective: 1700px; overflow: hidden; height: 100svh; min-height: 0; box-sizing: border-box; }
   .toolbar { padding: 12px 12px; }
   .toolbar__title h1 { white-space: nowrap; }
   .toolbar__title p { font-size: 0.58rem; margin-top: 2px; }
   .toolbar__group { gap: 6px; }
   .round { width: 38px; height: 38px; }
   .toolbar__title h1 { font-size: 1.6rem; }
-  .book, .book.is-open, .book.is-end, .book[data-spread="0"] {
-    width: var(--pw); height: auto; transform: none;
-  }
+  .book { touch-action: pan-y; }
   .book::after { display: none; }
-  .leaf, .leaf.is-flipped { position: static; transform: none; width: 100%; height: auto; }
-  .face, .face.back {
-    position: relative; transform: none;
-    height: var(--ph);
-    margin-bottom: 18px;
-    border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  }
-  .page { font-size: calc(var(--pw) * 0.036); }
-  .pager { display: none; }
+  .face { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22); }
+  .page { font-size: calc(var(--pw) * 0.034); }
+  .pager { padding: 4px 6px; gap: 10px; }
+  .pager .round { width: 36px; height: 36px; }
+  .pager .mono { min-width: 8.5em; letter-spacing: 0.24em; padding-left: 0.24em; }
+}
+@media (max-width: 390px) {
+  .toolbar__title h1 { font-size: 1.35rem; }
+  .pager { margin-left: 44px; }
 }
 
 /* ---------- personalización ---------- */

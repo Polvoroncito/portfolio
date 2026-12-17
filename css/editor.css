@@ -86,7 +86,9 @@ body.editing .piece:hover { transform: none; }
 }
 
 @media (max-width: 760px) {
-  .edbtn { left: 12px; bottom: 12px; }
+  /* en móvil solo el lápiz, para no tapar el paginador */
+  .edbtn { left: 12px; bottom: 16px; width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+  .edbtn__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .ed { left: 12px; bottom: 68px; }
 }
 
