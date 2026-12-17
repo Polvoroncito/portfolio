@@ -1,0 +1,267 @@
+/* Editor tipo CMS de la libreta.
+   Guarda los cambios en localStorage de este navegador y permite copiar
+   la página completa para subirla al sitio. Se carga antes que main.js para
+   que la libreta guardada esté lista cuando se arman las hojas. */
+(() => {
+  const KEY = 'libreta-cms-v1';
+  const STICKERS = ['flor', 'martini', 'tomates', 'sardinas', 'refrescos', 'gatos',
+    'timbre-charm', 'disco', 'aceitunas', 'timbre-vino', 'corazon'];
+  const TEXT = [
+    '.page__head span', '.page__body h2', '.page__body h3', '.page__body p',
+    '.page__body li:not(:has(p, h3, a))', '.page__body dt', '.page__body dd',
+    '.toc span', '.cats span', '.page__body .btn', '.contact__list li > *',
+    '.piece figcaption', '.jn', '.jlabel', '.channels span', '.stats b', '.stats span',
+    '.tool', '.chips span', '.cover__label strong', '.cover__label span', '.cover--back p',
+  ].join(',');
+
+  const $ = (s) => document.querySelector(s);
+  const book = $('#book');
+  const ed = $('#ed');
+  const edbtn = $('#edbtn');
+  const fileInput = $('#edfile');
+  const selbox = $('#selbox');
+
+  /* ---------- restaurar lo guardado ---------- */
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved?.book) book.innerHTML = saved.book;
+  } catch (e) { /* nada guardado */ }
+
+  const isEditing = () => document.body.classList.contains('editing');
+  const msg = (t) => {
+    $('#edmsg').textContent = t;
+    clearTimeout(msg.t);
+    msg.t = setTimeout(() => { $('#edmsg').textContent = ''; }, 2800);
+  };
+
+  /* ---------- panel ---------- */
+  edbtn.addEventListener('click', () => {
+    const open = !ed.classList.contains('open');
+    ed.classList.toggle('open', open);
+    edbtn.setAttribute('aria-expanded', open);
+  });
+
+  $('#tray').innerHTML = STICKERS.map((s) =>
+    `<button type="button" data-stk="${s}" title="${s.replace('-', ' ')}"><img src="assets/stickers/${s}.webp" alt="Sticker ${s.replace('-', ' ')}"></button>`
+  ).join('');
+
+  /* ---------- modo edición ---------- */
+  function setEditing(on) {
+    document.body.classList.toggle('editing', on);
+    $('#edhint').hidden = !on;
+    $('#edon').checked = on;
+    book.querySelectorAll(TEXT).forEach((el) => {
+      if (on) el.setAttribute('contenteditable', 'true');
+      else el.removeAttribute('contenteditable');
+    });
+    book.querySelectorAll('.ed-add, .ed-del').forEach((el) => el.remove());
+    if (on) {
+      book.querySelectorAll('.pieces').forEach((p) => p.append(addButton()));
+      book.querySelectorAll('.piece').forEach((p) => p.append(delButton()));
+    } else {
+      select(null);
+    }
+  }
+  function addButton() {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ed-add';
+    b.textContent = '+ Agregar pieza';
+    return b;
+  }
+  function delButton() {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ed-del';
+    b.setAttribute('aria-label', 'Quitar pieza');
+    b.textContent = '×';
+    return b;
+  }
+  $('#edon').addEventListener('change', (e) => {
+    setEditing(e.target.checked);
+    if (!e.target.checked) save(true);
+  });
+
+  /* ---------- selección de stickers ---------- */
+  let selected = null;
+  function select(el) {
+    if (selected) selected.classList.remove('is-sel');
+    selected = el;
+    selbox.hidden = !el;
+    if (el) el.classList.add('is-sel');
+  }
+  const num = (el, v, d) => parseFloat(el.style.getPropertyValue(v)) || d;
+
+  selbox.addEventListener('click', (e) => {
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if (!act || !selected) return;
+    const s = selected;
+    if (act === 'rotl') s.style.setProperty('--r', `${num(s, '--r', 0) - 10}deg`);
+    if (act === 'rotr') s.style.setProperty('--r', `${num(s, '--r', 0) + 10}deg`);
+    if (act === 'big') s.style.setProperty('--w', `${Math.min(70, num(s, '--w', 20) + 3)}%`);
+    if (act === 'small') s.style.setProperty('--w', `${Math.max(5, num(s, '--w', 20) - 3)}%`);
+    if (act === 'front') {
+      const max = Math.max(4, ...[...s.parentElement.querySelectorAll('.stk')].map((x) => +x.style.zIndex || 4));
+      s.style.zIndex = max + 1;
+    }
+    if (act === 'del') { s.remove(); select(null); }
+    save(false);
+  });
+
+  // pegar un sticker nuevo en la página visible
+  $('#tray').addEventListener('click', (e) => {
+    const name = e.target.closest('[data-stk]')?.dataset.stk;
+    if (!name) return;
+    if (!isEditing()) setEditing(true);
+    const page = window.libreta?.visiblePages()[0];
+    if (!page) { msg('Abre la libreta primero'); return; }
+    const img = document.createElement('img');
+    img.className = 'stk';
+    img.src = `assets/stickers/${name}.webp`;
+    img.alt = '';
+    img.style.cssText = `--x:${40 + Math.random() * 20}%;--y:${40 + Math.random() * 20}%;--w:22%;--r:${Math.round(Math.random() * 30 - 15)}deg`;
+    page.append(img);
+    select(img);
+    save(false);
+    msg('Sticker pegado. Arrástralo a donde quieras.');
+  });
+
+  // arrastrar stickers
+  book.addEventListener('pointerdown', (e) => {
+    const stk = e.target.closest('.stk');
+    if (!isEditing() || !stk) return;
+    e.preventDefault();
+    select(stk);
+    const face = stk.closest('.face');
+    const r = face.getBoundingClientRect();
+    stk.setPointerCapture(e.pointerId);
+    stk.classList.add('is-drag');
+    const move = (ev) => {
+      const x = Math.max(0, Math.min(100, ((ev.clientX - r.left) / r.width) * 100));
+      const y = Math.max(0, Math.min(100, ((ev.clientY - r.top) / r.height) * 100));
+      stk.style.setProperty('--x', `${x.toFixed(1)}%`);
+      stk.style.setProperty('--y', `${y.toFixed(1)}%`);
+    };
+    const up = () => {
+      stk.classList.remove('is-drag');
+      stk.removeEventListener('pointermove', move);
+      stk.removeEventListener('pointerup', up);
+      save(false);
+    };
+    stk.addEventListener('pointermove', move);
+    stk.addEventListener('pointerup', up);
+  });
+
+  /* ---------- clics en modo edición: fotos, piezas, enlaces ---------- */
+  let target = null;
+  let pendingPieces = null;
+  document.addEventListener('click', (e) => {
+    if (!isEditing() || !book.contains(e.target)) return;
+    const add = e.target.closest('.ed-add');
+    const del = e.target.closest('.ed-del');
+    const img = e.target.closest('img:not(.stk)');
+    if (add) {
+      pendingPieces = add.closest('.pieces');
+      target = null;
+      fileInput.value = '';
+      fileInput.click();
+    } else if (del) {
+      del.closest('.piece').remove();
+      save(false);
+    } else if (img) {
+      target = img;
+      pendingPieces = null;
+      fileInput.value = '';
+      fileInput.click();
+    } else if (!e.target.closest('.stk')) {
+      select(null);
+    }
+    // en edición los enlaces y botones de la libreta no navegan
+    if (e.target.closest('a, button, img')) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  fileInput.addEventListener('change', () => {
+    const f = fileInput.files[0];
+    if (!f) return;
+    const url = URL.createObjectURL(f);
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1000 / Math.max(im.width, im.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.width * k);
+      c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      const data = c.toDataURL('image/webp', 0.82);
+      URL.revokeObjectURL(url);
+      if (target) {
+        target.src = data;
+      } else if (pendingPieces) {
+        const fig = document.createElement('figure');
+        fig.className = 'piece';
+        fig.innerHTML = `<span class="tape${Math.random() > 0.5 ? ' tape--pink' : ''}"></span><img alt=""><figcaption contenteditable="true">Nueva pieza</figcaption>`;
+        fig.querySelector('img').src = data;
+        fig.append(delButton());
+        pendingPieces.insertBefore(fig, pendingPieces.querySelector('.ed-add'));
+      }
+      save(true);
+    };
+    im.src = url;
+  });
+
+  /* ---------- guardar / copiar / restablecer ---------- */
+  function cleanBook() {
+    const c = book.cloneNode(true);
+    c.querySelectorAll('[contenteditable]').forEach((x) => x.removeAttribute('contenteditable'));
+    c.querySelectorAll('.ed-add, .ed-del').forEach((x) => x.remove());
+    c.querySelectorAll('.is-sel, .is-drag').forEach((x) => x.classList.remove('is-sel', 'is-drag'));
+    c.querySelectorAll('.leaf').forEach((x) => { x.classList.remove('is-flipped'); x.style.zIndex = ''; if (!x.getAttribute('style')) x.removeAttribute('style'); });
+    return c;
+  }
+  function save(show) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ v: 1, book: cleanBook().innerHTML }));
+      if (show) msg('Guardado en este navegador');
+    } catch (err) {
+      msg('No se pudo guardar aquí (sin espacio o sin permiso). Usa "Copiar página".');
+    }
+  }
+  let typing = 0;
+  document.addEventListener('input', (e) => {
+    if (e.target.isContentEditable) {
+      clearTimeout(typing);
+      typing = setTimeout(() => save(false), 700);
+    }
+  });
+
+  $('#edsave').addEventListener('click', () => save(true));
+
+  $('#edreset').addEventListener('click', (e) => {
+    const b = e.currentTarget;
+    if (b.dataset.c) {
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      location.reload();
+    } else {
+      b.dataset.c = 1;
+      b.textContent = '¿Seguro? Toca otra vez';
+      setTimeout(() => { delete b.dataset.c; b.textContent = 'Restablecer'; }, 3500);
+    }
+  });
+
+  $('#edcopy').addEventListener('click', async () => {
+    const d = document.documentElement.cloneNode(true);
+    d.querySelector('#book').replaceWith(cleanBook());
+    d.querySelector('body').classList.remove('editing');
+    d.querySelector('#ed').classList.remove('open');
+    d.querySelector('#edbtn').setAttribute('aria-expanded', 'false');
+    const html = `<!DOCTYPE html>\n${d.outerHTML}`;
+    try {
+      await navigator.clipboard.writeText(html);
+      msg('Página copiada. Pégala en el chat o en index.html.');
+    } catch (err) {
+      msg('Tu navegador no permitió copiar.');
+    }
+  });
+})();

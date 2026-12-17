@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Irving del Carmen · Portafolio</title>
-  <meta name="claude:search" content="Portafolio web personal con forma de libreta: una portada con stickers que se abre en 3D y muestra páginas cuadriculadas. Se hojea con flechas para ver sobre mí, habilidades, proyectos en collage con cinta, experiencia, certificaciones y contacto.">
-  <meta name="description" content="Portafolio de Irving del Carmen, marketer y creador de contenido para redes sociales.">
+  <meta name="claude:search" content="Portafolio web personal con forma de libreta: una portada con stickers que se abre en 3D sobre un fondo de acuarela verde y muestra páginas cuadriculadas con stickers vintage. Se hojea con sonido de papel para ver sobre mí, habilidades, proyectos por categoría, experiencia, certificaciones y contacto, y trae un editor para cambiar textos, fotos y stickers.">
+  <meta name="description" content="Portafolio de Irving del Carmen: marketing digital, contenido y marketing automation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/gate-street.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/editor.css">
 </head>
 <body>
   <main class="scene" id="scene">
@@ -28,6 +30,10 @@
         <p><span class="dot"></span> Marketing digital y automation</p>
       </div>
       <div class="toolbar__group">
+        <button class="round" id="btnSound" type="button" aria-pressed="true" aria-label="Sonido de páginas" title="Sonido de páginas">
+          <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+        </button>
         <a class="round" href="#contacto" data-go="contacto" aria-label="Contacto" title="Contacto">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
         </a>
@@ -62,8 +68,8 @@
               <button class="btn btn--ink" type="button" data-go="proyectos">Ver proyectos</button>
               <button class="btn" type="button" data-go="contacto">Contáctame</button>
             </div>
-            <a class="link-cv" href="assets/cv-irving-del-carmen.pdf" download>↓ Descargar CV</a>
           </div>
+          <img class="stk" src="assets/stickers/corazon.webp" alt="" style="--x:80%;--y:84%;--w:24%;--r:-10deg">
           <span class="page__num">1</span>
         </div>
       </section>
@@ -78,15 +84,13 @@
               <li><a href="#sobre-mi" data-go="sobre-mi"><span>Sobre mí</span><i></i><b>3</b></a></li>
               <li><a href="#habilidades" data-go="habilidades"><span>Habilidades y herramientas</span><i></i><b>4</b></a></li>
               <li><a href="#proyectos" data-go="proyectos"><span>Proyectos</span><i></i><b>5</b></a></li>
-              <li><a href="#experiencia" data-go="experiencia"><span>Experiencia</span><i></i><b>7</b></a></li>
-              <li><a href="#certificaciones" data-go="certificaciones"><span>Certificaciones</span><i></i><b>9</b></a></li>
-              <li><a href="#contacto" data-go="contacto"><span>Contacto</span><i></i><b>10</b></a></li>
+              <li><a href="#experiencia" data-go="experiencia"><span>Experiencia</span><i></i><b>11</b></a></li>
+              <li><a href="#certificaciones" data-go="certificaciones"><span>Certificaciones</span><i></i><b>13</b></a></li>
+              <li><a href="#contacto" data-go="contacto"><span>Contacto</span><i></i><b>14</b></a></li>
             </ol>
-            <div class="doodle-arrow hand">pasa la página →</div>
-            <span class="sticker sticker--smile" aria-hidden="true">
-              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle class="i" cx="36" cy="40" r="5"/><circle class="i" cx="64" cy="40" r="5"/><path class="i" d="M28 58c8 16 36 16 44 0" fill="none" stroke-width="6" stroke-linecap="round"/></svg>
-            </span>
+            <p class="doodle-arrow hand">pasa la página →</p>
           </div>
+          <img class="stk" src="assets/stickers/disco.webp" alt="" style="--x:78%;--y:80%;--w:30%;--r:8deg">
           <span class="page__num">2</span>
         </div>
         <div class="face back page page--left" id="sobre-mi" data-section="sobre-mi">
@@ -110,11 +114,12 @@
               <div><dt>Hiperfijación actual</dt><dd>[ pendiente ]</dd></div>
             </dl>
           </div>
+          <img class="stk" src="assets/stickers/gatos.webp" alt="" style="--x:86%;--y:87%;--w:11%;--r:-8deg">
           <span class="page__num">3</span>
         </div>
       </section>
 
-      <!-- Hoja 2: Habilidades / Proyectos 1 -->
+      <!-- Hoja 2: Habilidades / Proyectos (categorías) -->
       <section class="leaf">
         <div class="face front page page--right" id="habilidades" data-section="habilidades">
           <div class="page__head"><span>HABILIDADES</span><span></span><span>PÁG. 4</span></div>
@@ -147,70 +152,126 @@
               <span class="tool tool--text" style="--c:#31A8FF"><b>Ps</b>Photoshop</span>
             </div>
           </div>
+          <img class="stk" src="assets/stickers/martini.webp" alt="" style="--x:86%;--y:84%;--w:17%;--r:10deg">
           <span class="page__num">4</span>
         </div>
         <div class="face back page page--left" id="proyectos" data-section="proyectos">
           <div class="page__head"><span>PROYECTOS</span><span></span><span>PÁG. 5</span></div>
           <div class="page__body">
-            <h2 class="title">Proyectos.</h2>
-            <p class="hand note-inline">cada caso: reto → qué hice → resultado</p>
-            <div class="collage">
-              <article class="card card--a">
-                <span class="tape"></span>
-                <img src="assets/img/proyectos/carrusel-1.webp" alt="Carrusel de Instagram para Instrumental">
-                <h3>Carruseles · Instrumental</h3>
-                <p class="mono small">[resultado]</p>
-              </article>
-              <article class="card card--b">
-                <span class="tape tape--pink"></span>
-                <img src="assets/img/proyectos/post-1.webp" alt="Publicación 1:1 sobre HubSpot">
-                <h3>Posts 1:1 · HubSpot</h3>
-                <p class="mono small">[métrica]</p>
-              </article>
-              <article class="card card--c">
-                <span class="tape"></span>
-                <img src="assets/img/proyectos/post-4.webp" alt="Publicación para Alameda Cosmetics">
-                <h3>Alameda Cosmetics</h3>
-                <p class="mono small">[métrica]</p>
-              </article>
-            </div>
+            <h2 class="display display--sm">Proyectos.</h2>
+            <p class="lead">Organizados por categoría. Toca una para ir directo.</p>
+            <ul class="cats">
+              <li style="--c:#cfe8d8"><a href="#automation" data-go="automation"><span>Marketing automation</span><b>6</b></a></li>
+              <li style="--c:#fde0ea"><a href="#carruseles" data-go="carruseles"><span>Carruseles para Instagram</span><b>7</b></a></li>
+              <li style="--c:#fff1b8"><a href="#posts" data-go="posts"><span>Publicaciones 1:1</span><b>8</b></a></li>
+              <li style="--c:#dfe7fb"><a href="#verticales" data-go="verticales"><span>Verticales y stories</span><b>9</b></a></li>
+              <li style="--c:#f6dccd"><a href="#ilustracion" data-go="ilustracion"><span>Ilustración y video</span><b>10</b></a></li>
+            </ul>
           </div>
+          <img class="stk" src="assets/stickers/flor.webp" alt="" style="--x:78%;--y:84%;--w:30%;--r:-12deg">
           <span class="page__num">5</span>
         </div>
       </section>
 
-      <!-- Hoja 3: Proyectos 2 / Experiencia -->
+      <!-- Hoja 3: Marketing automation / Carruseles -->
       <section class="leaf">
-        <div class="face front page page--right" data-section="proyectos">
-          <div class="page__head"><span>PROYECTOS</span><span></span><span>PÁG. 6</span></div>
+        <div class="face front page page--right" id="automation" data-section="automation">
+          <div class="page__head"><span>PROYECTOS</span><span>01</span><span>PÁG. 6</span></div>
           <div class="page__body">
-            <div class="collage collage--2">
-              <article class="card card--d">
-                <span class="tape"></span>
-                <img src="assets/img/proyectos/vertical-1.webp" alt="Publicación vertical con degradado">
-                <h3>Posts verticales</h3>
-              </article>
-              <article class="card card--e">
-                <span class="tape tape--pink"></span>
-                <img src="assets/img/proyectos/story-2.webp" alt="Story de Instagram">
-                <h3>Stories</h3>
-              </article>
-              <article class="card card--f">
-                <span class="tape"></span>
-                <img src="assets/img/proyectos/ilus-1.webp" alt="Ilustración digital de retrato">
-                <h3>Ilustración</h3>
-              </article>
-              <article class="card card--g">
-                <span class="tape tape--pink"></span>
-                <img src="assets/img/proyectos/reel.webp" alt="Portada del demo reel">
-                <h3>Demo reel ▶</h3>
-              </article>
+            <h2 class="title">Marketing automation</h2>
+            <p class="cat-desc">Journeys en Salesforce Marketing Cloud que llevan a un contacto desde que deja sus datos hasta que vuelve a comprar.</p>
+            <div class="journey">
+              <div class="jn jn--start">Formulario o QR</div>
+              <span class="jarrow">↓</span>
+              <div class="jn">Bienvenida</div>
+              <span class="jarrow">↓</span>
+              <div class="jn">Nutrición</div>
+              <div class="jsplit">
+                <div><span class="jlabel hand">abre ✓</span><div class="jn jn--ok">Oferta personalizada</div></div>
+                <div><span class="jlabel hand">no abre</span><div class="jn jn--alt">Recordatorio por WhatsApp</div></div>
+              </div>
+              <span class="jarrow">↓</span>
+              <div class="jn jn--end">Win-back o cumpleaños</div>
             </div>
+            <div class="channels"><span>Email</span><span>WhatsApp</span><span>SMS</span><span>Push</span></div>
+            <p class="hand note-inline">+50 journeys como este en Journey Builder</p>
           </div>
           <span class="page__num">6</span>
         </div>
+        <div class="face back page page--left" id="carruseles" data-section="carruseles">
+          <div class="page__head"><span>PROYECTOS</span><span>02</span><span>PÁG. 7</span></div>
+          <div class="page__body">
+            <h2 class="title">Carruseles para Instagram</h2>
+            <p class="cat-desc">Contenido educativo y de servicios para Instrumental.</p>
+            <div class="pieces pieces--carrusel">
+              <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/carrusel-1.webp" alt="Carrusel: elige a los expertos en HubSpot"><figcaption>Expertos en HubSpot</figcaption></figure>
+              <figure class="piece"><span class="tape tape--pink"></span><img src="assets/img/proyectos/carrusel-2.webp" alt="Carrusel: optimiza tu estrategia con HubSpot"><figcaption>Optimiza tu estrategia</figcaption></figure>
+              <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/carrusel-3.webp" alt="Carrusel: conoce la experiencia de nuestros clientes"><figcaption>Casos de clientes</figcaption></figure>
+            </div>
+          </div>
+          <img class="stk" src="assets/stickers/refrescos.webp" alt="" style="--x:80%;--y:86%;--w:22%;--r:6deg">
+          <span class="page__num">7</span>
+        </div>
+      </section>
+
+      <!-- Hoja 4: Publicaciones 1:1 / Verticales y stories -->
+      <section class="leaf">
+        <div class="face front page page--right" id="posts" data-section="posts">
+          <div class="page__head"><span>PROYECTOS</span><span>03</span><span>PÁG. 8</span></div>
+          <div class="page__body">
+            <h2 class="title">Publicaciones 1:1</h2>
+            <p class="cat-desc">Posts para feed: tecnología B2B y una marca de cosméticos.</p>
+            <div class="pieces pieces--grid3">
+              <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/post-1.webp" alt="Post: migrar a HubSpot"><figcaption>Migrar a HubSpot</figcaption></figure>
+              <figure class="piece"><span class="tape tape--pink"></span><img src="assets/img/proyectos/post-2.webp" alt="Post: HubSpot Hot 100"><figcaption>HubSpot Hot 100</figcaption></figure>
+              <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/post-3.webp" alt="Post para Nuvo Cargo"><figcaption>Nuvo Cargo</figcaption></figure>
+              <figure class="piece"><span class="tape tape--pink"></span><img src="assets/img/proyectos/post-5.webp" alt="Post: guía de migración de Salesforce a HubSpot"><figcaption>Guía de migración</figcaption></figure>
+              <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/alameda-1.webp" alt="Post para Alameda Cosmetics"><figcaption>Alameda Cosmetics</figcaption></figure>
+              <figure class="piece"><span class="tape tape--pink"></span><img src="assets/img/proyectos/alameda-2.webp" alt="Post de sombras para Alameda Cosmetics"><figcaption>Alameda · sombras</figcaption></figure>
+            </div>
+          </div>
+          <span class="page__num">8</span>
+        </div>
+        <div class="face back page page--left" id="verticales" data-section="verticales">
+          <div class="page__head"><span>PROYECTOS</span><span>04</span><span>PÁG. 9</span></div>
+          <div class="page__body">
+            <h2 class="title">Verticales y stories</h2>
+            <p class="cat-desc">Formatos 4:5 y 9:16 para feed y stories.</p>
+            <div class="pieces pieces--vert">
+              <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/vertical-1.webp" alt="Post vertical con degradado rosa"><figcaption>Bienestar</figcaption></figure>
+              <figure class="piece"><span class="tape tape--pink"></span><img src="assets/img/proyectos/vertical-2.webp" alt="Post vertical con degradado durazno"><figcaption>Motivación</figcaption></figure>
+              <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/vertical-3.webp" alt="Post vertical con degradado verde"><figcaption>Amor propio</figcaption></figure>
+            </div>
+            <div class="pieces pieces--story">
+              <figure class="piece"><span class="tape tape--pink"></span><img src="assets/img/proyectos/story-1.webp" alt="Story de spa"><figcaption>Spa</figcaption></figure>
+              <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/story-2.webp" alt="Story: creer para crear"><figcaption>Creer para crear</figcaption></figure>
+              <figure class="piece"><span class="tape tape--pink"></span><img src="assets/img/proyectos/story-3.webp" alt="Story con sillón turquesa"><figcaption>Agenda</figcaption></figure>
+              <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/story-4.webp" alt="Story: conoce nuestros servicios"><figcaption>Servicios</figcaption></figure>
+            </div>
+          </div>
+          <span class="page__num">9</span>
+        </div>
+      </section>
+
+      <!-- Hoja 5: Ilustración y video / Experiencia 1 -->
+      <section class="leaf">
+        <div class="face front page page--right" id="ilustracion" data-section="ilustracion">
+          <div class="page__head"><span>PROYECTOS</span><span>05</span><span>PÁG. 10</span></div>
+          <div class="page__body">
+            <h2 class="title">Ilustración y video</h2>
+            <p class="cat-desc">Ilustración digital en mi tiempo libre y mi demo reel.</p>
+            <div class="pieces pieces--ilus">
+              <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/ilus-1.webp" alt="Retrato ilustrado en tonos cálidos"><figcaption>Retrato dorado</figcaption></figure>
+              <figure class="piece"><span class="tape tape--pink"></span><img src="assets/img/proyectos/ilus-2.webp" alt="Retrato ilustrado en rosa y naranja"><figcaption>Retrato en rosa</figcaption></figure>
+              <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/ilus-3.webp" alt="Ilustración de un gato"><figcaption>Gato</figcaption></figure>
+              <figure class="piece piece--reel"><span class="tape tape--pink"></span><img src="assets/img/proyectos/reel-1.webp" alt="Portada del demo reel"><figcaption>Demo reel ▶</figcaption></figure>
+            </div>
+          </div>
+          <img class="stk" src="assets/stickers/aceitunas.webp" alt="" style="--x:91%;--y:16%;--w:8%;--r:18deg">
+          <span class="page__num">10</span>
+        </div>
         <div class="face back page page--left" id="experiencia" data-section="experiencia">
-          <div class="page__head"><span>EXPERIENCIA</span><span></span><span>PÁG. 7</span></div>
+          <div class="page__head"><span>EXPERIENCIA</span><span></span><span>PÁG. 11</span></div>
           <div class="page__body">
             <h2 class="title">Experiencia.</h2>
             <article class="job job--main">
@@ -232,14 +293,14 @@
               </ul>
             </article>
           </div>
-          <span class="page__num">7</span>
+          <span class="page__num">11</span>
         </div>
       </section>
 
-      <!-- Hoja 4: Experiencia 2 / Certificaciones -->
+      <!-- Hoja 6: Experiencia 2 / Certificaciones -->
       <section class="leaf">
         <div class="face front page page--right" data-section="experiencia">
-          <div class="page__head"><span>EXPERIENCIA</span><span></span><span>PÁG. 8</span></div>
+          <div class="page__head"><span>EXPERIENCIA</span><span></span><span>PÁG. 12</span></div>
           <div class="page__body">
             <ol class="timeline">
               <li>
@@ -263,10 +324,11 @@
             </ol>
             <p class="hand note-inline note-bottom">código + marketing = automation ✶</p>
           </div>
-          <span class="page__num">8</span>
+          <img class="stk" src="assets/stickers/sardinas.webp" alt="" style="--x:16%;--y:86%;--w:18%;--r:-14deg">
+          <span class="page__num">12</span>
         </div>
         <div class="face back page page--left" id="certificaciones" data-section="certificaciones">
-          <div class="page__head"><span>CERTIFICACIONES</span><span></span><span>PÁG. 9</span></div>
+          <div class="page__head"><span>CERTIFICACIONES</span><span></span><span>PÁG. 13</span></div>
           <div class="page__body">
             <h2 class="title">Certificaciones.</h2>
             <ul class="badges badges--big">
@@ -286,14 +348,15 @@
               <li>Digital Marketing <span>ene 2022</span></li>
             </ul>
           </div>
-          <span class="page__num">9</span>
+          <img class="stk" src="assets/stickers/timbre-charm.webp" alt="" style="--x:84%;--y:86%;--w:15%;--r:8deg">
+          <span class="page__num">13</span>
         </div>
       </section>
 
-      <!-- Hoja 5: Contacto / contraportada -->
+      <!-- Hoja 7: Contacto / contraportada -->
       <section class="leaf">
         <div class="face front page page--right" id="contacto" data-section="contacto">
-          <div class="page__head"><span>CONTACTO</span><span></span><span>PÁG. 10</span></div>
+          <div class="page__head"><span>CONTACTO</span><span></span><span>PÁG. 14</span></div>
           <div class="page__body contact">
             <h2 class="display display--sm">¿Hacemos<br>algo juntos?</h2>
             <p class="lead">Disponible para colaborar presencial o remoto. Escríbeme y platicamos.</p>
@@ -304,11 +367,12 @@
               <li><span class="mono">Base</span><span>Veracruz, México</span></li>
             </ul>
             <a class="btn btn--ink" href="mailto:vinggjimenez@gmail.com">Mandar correo</a>
-            <div class="stamp hand" aria-hidden="true">¡gracias por<br>leer!</div>
           </div>
-          <span class="page__num">10</span>
+          <img class="stk" src="assets/stickers/timbre-vino.webp" alt="" style="--x:80%;--y:82%;--w:22%;--r:-7deg">
+          <span class="page__num">14</span>
         </div>
         <div class="face back cover cover--back">
+          <img class="stk" src="assets/stickers/tomates.webp" alt="" style="--x:30%;--y:30%;--w:30%;--r:-10deg">
           <p class="mono">Irving del Carmen · 2026</p>
         </div>
       </section>
@@ -322,6 +386,43 @@
     </nav>
   </main>
 
+  <!-- ===================== EDITOR ===================== -->
+  <button class="edbtn" id="edbtn" type="button" aria-expanded="false" aria-controls="ed">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg>
+    Editar libreta
+  </button>
+  <div class="ed" id="ed" role="dialog" aria-label="Editor de la libreta">
+    <h4>Editar libreta</h4>
+    <p>Los cambios se guardan solo en este navegador. Usa "Copiar página" para mandármelos y subirlos al sitio.</p>
+    <label class="tg">Modo edición<input type="checkbox" id="edon"></label>
+    <p id="edhint" class="hint" hidden>Toca un texto para escribir y una foto para cambiarla. Arrastra los stickers para moverlos y toca uno para girarlo o quitarlo. En las páginas de proyectos aparece "+ Agregar pieza".</p>
+
+    <b>Stickers</b>
+    <p class="sub">Toca uno para pegarlo en la página que estás viendo.</p>
+    <div class="tray" id="tray"></div>
+
+    <div class="selbox" id="selbox" hidden>
+      <b id="selname">Seleccionado</b>
+      <div class="acts">
+        <button type="button" data-act="rotl" aria-label="Girar a la izquierda">↺</button>
+        <button type="button" data-act="rotr" aria-label="Girar a la derecha">↻</button>
+        <button type="button" data-act="big" aria-label="Más grande">＋</button>
+        <button type="button" data-act="small" aria-label="Más chico">－</button>
+        <button type="button" data-act="front">Al frente</button>
+        <button type="button" data-act="del" class="danger">Quitar</button>
+      </div>
+    </div>
+
+    <div class="acts acts--main">
+      <button class="main" type="button" id="edsave">Guardar</button>
+      <button type="button" id="edcopy">Copiar página</button>
+      <button type="button" id="edreset">Restablecer</button>
+    </div>
+    <div class="msg" id="edmsg" role="status"></div>
+  </div>
+  <input type="file" id="edfile" accept="image/*" hidden>
+
+  <script src="js/editor.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
