@@ -128,7 +128,12 @@ button { font: inherit; cursor: pointer; }
   padding: 6px 8px; border-radius: var(--btn-r2);
 }
 .pager .round { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.5); }
-.pager .mono { min-width: 9.5em; text-align: center; text-transform: uppercase; }
+/* misma letra que "portafolio" del encabezado */
+.pager .mono {
+  min-width: 11em; text-align: center; text-transform: uppercase;
+  font-family: var(--sans); font-weight: 600; font-size: 0.68rem;
+  letter-spacing: 0.32em; padding-left: 0.32em;
+}
 
 /* ---------- libreta (desktop) ---------- */
 .book {
