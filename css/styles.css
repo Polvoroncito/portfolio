@@ -435,6 +435,7 @@ body:not(.x-hover) .btn:hover { transform: translate(-1px, -1px); box-shadow: 2p
 .ic-css { --icon: url(../assets/icons/css.svg); }
 .ic-mailchimp { --icon: url(../assets/icons/mailchimp.svg); }
 .ic-hubspot { --icon: url(../assets/icons/hubspot.svg); }
+.ic-claude { --icon: url(../assets/icons/claude.svg); }
 .ic-meta { --icon: url(../assets/icons/meta.svg); }
 .ic-google { --icon: url(../assets/icons/google.svg); }
 .ic-instagram { --icon: url(../assets/icons/instagram.svg); }
