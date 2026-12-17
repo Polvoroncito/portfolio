@@ -9,7 +9,7 @@
   const STAGGER = 140;
   const NAMES = {
     inicio: 'Inicio', 'sobre-mi': 'Sobre mí', proyectos: 'Proyectos',
-    experiencia: 'Experiencia', contacto: 'Contacto',
+    experiencia: 'Experiencia', certificaciones: 'Certificaciones', contacto: 'Contacto',
   };
 
   let spread = 0;      // número de hojas volteadas (0 = libreta cerrada)

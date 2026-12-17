@@ -336,7 +336,7 @@ button { font: inherit; cursor: pointer; }
 .skills { margin: 0 0 0.6em; padding-left: 1.1em; font-size: 1.32em; line-height: 1.12; columns: 2; column-gap: 1.2em; }
 .skills li { break-inside: avoid; margin-bottom: 0.25em; }
 .skills li::marker { content: "✶ "; color: var(--red); font-size: 0.8em; }
-.stack { display: flex; flex-wrap: wrap; gap: 0.55em; margin-top: 0.4em; }
+.stack { display: flex; flex-wrap: wrap; gap: 0.45em; margin-top: 0.4em; }
 .tool {
   --c: #333;
   display: inline-flex; align-items: center; gap: 0.45em;
@@ -345,7 +345,7 @@ button { font: inherit; cursor: pointer; }
   border: 2px solid #fff;
   border-radius: 999px;
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.08);
-  font-size: 0.82em; font-weight: 600;
+  font-size: 0.74em; font-weight: 600;
 }
 .tool:nth-child(odd) { transform: rotate(-2deg); }
 .tool:nth-child(3n) { transform: rotate(2.5deg); }
@@ -360,6 +360,10 @@ button { font: inherit; cursor: pointer; }
   background: var(--c); color: #fff; font-size: 0.75em;
 }
 
+.ic-whatsapp { --icon: url(../assets/icons/whatsapp.svg); }
+.ic-html5 { --icon: url(../assets/icons/html5.svg); }
+.ic-css { --icon: url(../assets/icons/css.svg); }
+.ic-mailchimp { --icon: url(../assets/icons/mailchimp.svg); }
 .ic-hubspot { --icon: url(../assets/icons/hubspot.svg); }
 .ic-meta { --icon: url(../assets/icons/meta.svg); }
 .ic-google { --icon: url(../assets/icons/google.svg); }
@@ -409,6 +413,26 @@ button { font: inherit; cursor: pointer; }
 .timeline p.small { margin: 0; color: var(--ink-soft); }
 .timeline__todo { opacity: 0.45; }
 
+/* Experiencia — trabajo principal */
+.job h3 { margin: 0.1em 0 0; font-size: 1.45em; letter-spacing: -0.02em; }
+.job .role { margin: 0; font-size: 1.4em; color: var(--red); line-height: 1; }
+.job .small { margin: 0; color: var(--ink-soft); }
+.job__note { margin: 0.15em 0 0.7em; font-size: 0.8em; color: var(--ink-soft); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5em; margin-bottom: 0.8em; }
+.stats div {
+  background: #fff6c9; padding: 0.5em 0.55em 0.45em;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  display: flex; flex-direction: column;
+}
+.stats div:nth-child(2) { background: #fde0ea; transform: rotate(1.5deg); }
+.stats div:nth-child(1) { transform: rotate(-1.5deg); }
+.stats b { font-size: 1.7em; line-height: 1; letter-spacing: -0.03em; }
+.stats span { font-size: 0.68em; line-height: 1.2; color: var(--ink-soft); }
+.job__list { margin: 0; padding-left: 1.1em; font-size: 0.86em; line-height: 1.38; }
+.job__list li { margin-bottom: 0.3em; }
+.job__list li::marker { content: "✶ "; color: var(--red); }
+.note-bottom { position: absolute; bottom: 0; right: 0; transform: rotate(-3deg); }
+
 /* Certificaciones */
 .badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
 .badges li {
@@ -429,6 +453,16 @@ button { font: inherit; cursor: pointer; }
 .badges li:nth-child(4n+1) { transform: rotate(-1deg); }
 .badges li:nth-child(4n+2) { transform: rotate(1.2deg); }
 .badges span { font-size: 0.75em; color: var(--ink-soft); }
+
+/* certificaciones destacadas (Salesforce / Meta) */
+.badges--big { grid-template-columns: 1fr; gap: 0.5em; margin-bottom: 0.9em; }
+.badges--big li { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 1em; font-size: 0.9em; }
+.badges .b-sf::before { content: "SF"; background: #00A1E0; font-size: 0.55em; width: 2.5em; height: 2.5em; left: 1em; top: 1em; }
+.badges .b-meta::before { content: "∞"; background: #0467DF; }
+.hs-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 1.2em; font-size: 0.66em; }
+.hs-list li { break-inside: avoid; padding: 0.35em 0 0.35em 1.4em; position: relative; border-bottom: 1px dashed rgba(0, 0, 0, 0.2); }
+.hs-list li::before { content: "✓"; position: absolute; left: 0; color: #FF7A59; font-weight: 700; }
+.hs-list span { color: var(--ink-soft); display: block; }
 
 /* Contacto */
 .contact__list { list-style: none; padding: 0; margin: 0 0 1.3em; }
