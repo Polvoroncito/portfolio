@@ -396,7 +396,7 @@ body:not(.x-hover) .btn:hover { transform: translate(-1px, -1px); box-shadow: 2p
   --c: #333;
   display: inline-flex; align-items: center; gap: 0.45em;
   padding: 0.4em 0.8em 0.4em 0.45em;
-  background: #fff;
+  background: transparent;
   border: 2px solid #fff;
   border-radius: 999px;
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.08);
@@ -485,7 +485,7 @@ body:not(.x-hover) .piece:hover { transform: rotate(0) scale(1.05); box-shadow: 
   padding: 0.25em 0.9em;
   border: 1.6px solid var(--ink);
   border-radius: 12px 16px 11px 15px / 15px 11px 16px 12px;
-  background: #fff;
+  background: transparent;
   text-align: center;
 }
 .jn--start { background: #fff1b8; }
@@ -550,7 +550,7 @@ body:not(.x-hover) .piece:hover { transform: rotate(0) scale(1.05); box-shadow: 
   border: 1.5px solid var(--ink);
   border-radius: 10px;
   padding: 0.6em 0.7em 0.5em 2.4em;
-  background: #fff;
+  background: transparent;
   display: flex; flex-direction: column; gap: 0.2em;
   font-size: 0.88em;
 }
