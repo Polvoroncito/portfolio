@@ -9,6 +9,7 @@ Portafolio web con temática de libreta: la portada es la introducción y al abr
 - `js/estilo.js`: panel de estilo del editor (paletas y colores, tipografías, sonido suave/papel/pluma con volumen, cursor lápiz/tinta y la revisión de detalles que pueden verse a "slop", cada uno con su interruptor).
 - `assets/cursors`: cursores en SVG.
 - `assets/sounds`: sonidos de hoja y de libro del paquete "RPG Audio" de Kenney (CC0, https://kenney.nl).
+- `js/titulo-pixel.js`: efecto de título de píxeles adaptado de "humandelta <3" de Vault, por Arlan Marat (https://design.how/vault), licencia MIT. El aviso va en el archivo.
 - `assets/stickers`: stickers recortados con borde blanco.
 - `assets/fonts/gate-street.woff2`: tipografía manuscrita Gate Street (Studio 14). Revisa su licencia antes de un uso comercial.
 - `assets/icons`: logos de [Simple Icons](https://simpleicons.org) (CC0).

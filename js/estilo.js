@@ -68,6 +68,7 @@
     ['sombras', 'Sombras dobles', 'Stickers y piezas con sombra marcada para parecer "reales".', 'Dejar, son sutiles.'],
     ['stats', 'Cifras grandes en notas de color', 'El bloque +50 / +10 / 1M es una fórmula muy vista. Tus cifras son reales, así que aquí sí suma.', 'Dejar.'],
     ['cursor', 'Cursor personalizado', 'Un cursor de lápiz es simpático, pero algunos lo sienten como truco.', 'Tu gusto. Solo aparece en computadora.'],
+    ['pixel', 'Título de píxeles animado', 'Tu nombre hecho de cuadritos que brillan y siguen al cursor. Llama la atención, pero es un efecto que hoy se ve en muchos portafolios.', 'Dejar: es lo primero que se ve y está hecho con tu letra y colores.'],
     ['sonido', 'Sonido al pasar página', 'Hay quien navega con audio y se sorprende.', 'Dejar con volumen bajo: son grabaciones reales y discretas.'],
   ];
 
