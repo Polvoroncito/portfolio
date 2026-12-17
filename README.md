@@ -8,6 +8,7 @@ Portafolio web con temática de libreta: la portada es la introducción y al abr
 - `js/editor.js` + `css/editor.css`: editor tipo CMS (botón "Editar libreta"). Edita textos, cambia fotos, pega y mueve stickers y agrega piezas a los proyectos. Guarda en el navegador; "Copiar página" exporta el HTML completo.
 - `js/estilo.js`: panel de estilo del editor (paletas y colores, tipografías, sonido suave/papel/pluma con volumen, cursor lápiz/tinta y la revisión de detalles que pueden verse a "slop", cada uno con su interruptor).
 - `assets/cursors`: cursores en SVG.
+- `assets/sounds`: sonidos de hoja y de libro del paquete "RPG Audio" de Kenney (CC0, https://kenney.nl).
 - `assets/stickers`: stickers recortados con borde blanco.
 - `assets/fonts/gate-street.woff2`: tipografía manuscrita Gate Street (Studio 14). Revisa su licencia antes de un uso comercial.
 - `assets/icons`: logos de [Simple Icons](https://simpleicons.org) (CC0).

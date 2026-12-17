@@ -29,64 +29,44 @@
     try { localStorage.setItem('libreta-sonido', on ? 'on' : 'off'); } catch (e) {}
   }
 
-  function noiseBuffer(dur, crackles) {
-    const len = Math.floor(ctx.sampleRate * dur);
-    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-    const d = buf.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < len; i++) {
-      // ruido café (más grave y redondo que el blanco)
-      const white = Math.random() * 2 - 1;
-      last = (last + 0.035 * white) / 1.035;
-      const crackle = crackles && Math.random() < crackles ? (Math.random() * 2 - 1) * 0.8 : 0;
-      d[i] = last * 3.2 + crackle;
-    }
-    return buf;
+  // Grabaciones reales de hojas: "RPG Audio" de Kenney (CC0, kenney.nl)
+  const SOUNDS = ['hoja', 'hoja-rapida', 'hoja-corta', 'abrir', 'cerrar'];
+  const buffers = {};
+  let loading = null;
+  function loadSounds() {
+    if (loading) return loading;
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    loading = Promise.all(SOUNDS.map((name) => fetch(`assets/sounds/${name}.mp3`)
+      .then((r) => r.arrayBuffer())
+      .then((ab) => new Promise((ok, ko) => ctx.decodeAudioData(ab, ok, ko)))
+      .then((buf) => { buffers[name] = buf; })
+      .catch(() => {})));
+    return loading;
   }
-
-  // tres variantes: suave (por defecto), papel y pluma
-  function pageSound(delay = 0) {
-    const est = window.libretaEstilo || { sonido: 'suave', volumen: 0.45 };
+  function play(name, delay = 0) {
+    const est = window.libretaEstilo || { sonido: 'hoja', volumen: 0.45 };
     if (!soundOn || est.sonido === 'off' || est.volumen <= 0) return;
     try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === 'suspended') ctx.resume();
-      const t0 = ctx.currentTime + delay / 1000;
-      const vol = est.volumen;
-      const kind = est.sonido;
-      const dur = kind === 'pluma' ? 0.32 : 0.55 + Math.random() * 0.08;
-
-      const src = ctx.createBufferSource();
-      src.buffer = noiseBuffer(dur, kind === 'papel' ? 0.002 : 0);
-      const f = ctx.createBiquadFilter();
-      const g = ctx.createGain();
-      let peak;
-      if (kind === 'papel') {
-        f.type = 'bandpass'; f.Q.value = 0.7;
-        f.frequency.setValueAtTime(800, t0);
-        f.frequency.exponentialRampToValueAtTime(2600, t0 + dur * 0.5);
-        f.frequency.exponentialRampToValueAtTime(1100, t0 + dur);
-        peak = 0.22;
-      } else if (kind === 'pluma') {
-        f.type = 'highpass'; f.Q.value = 0.4;
-        f.frequency.setValueAtTime(2200, t0);
-        f.frequency.exponentialRampToValueAtTime(4200, t0 + dur);
-        peak = 0.08;
-      } else {
-        f.type = 'lowpass'; f.Q.value = 0.3;
-        f.frequency.setValueAtTime(500, t0);
-        f.frequency.exponentialRampToValueAtTime(1500, t0 + dur * 0.45);
-        f.frequency.exponentialRampToValueAtTime(600, t0 + dur);
-        peak = 0.16;
-      }
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(peak * vol, t0 + dur * 0.35);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      src.connect(f).connect(g).connect(ctx.destination);
-      src.start(t0);
-      src.stop(t0 + dur + 0.02);
+      loadSounds().then(() => {
+        const buf = buffers[name];
+        if (!buf) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = 0.94 + Math.random() * 0.12; // que no suene idéntico cada vez
+        const g = ctx.createGain();
+        g.gain.value = est.volumen * 0.8;
+        src.connect(g).connect(ctx.destination);
+        src.start(ctx.currentTime + delay / 1000);
+      });
     } catch (e) { /* sin audio, sin problema */ }
   }
+  function pageSound(delay = 0) {
+    const est = window.libretaEstilo || { sonido: 'hoja' };
+    play(SOUNDS.includes(est.sonido) ? est.sonido : 'hoja', delay);
+  }
+  // precarga discreta tras la primera interacción
+  ['pointerdown', 'keydown'].forEach((ev) => document.addEventListener(ev, () => { try { loadSounds(); } catch (e) {} }, { once: true }));
 
   /* ---------- hojas ---------- */
   // cara frontal de la hoja i -> spread i (página derecha); trasera -> spread i+1 (izquierda)
@@ -139,7 +119,14 @@
       timers.push(setTimeout(() => flipLeaf(i, forward), k * STAGGER));
     });
     // al saltar varias hojas suenan hasta 4 pasadas
-    steps.slice(0, 3).forEach((_, k) => pageSound(k * STAGGER * 1.6));
+    const tapa = window.libretaEstilo ? window.libretaEstilo.tapa : true;
+    const from = spread;
+    if (tapa && from === 0 && forward) play('abrir');
+    if (tapa && target === 0 && !forward) play('cerrar', (steps.length - 1) * STAGGER + 650);
+    steps.slice(0, 3).forEach((_, k) => {
+      if (tapa && from === 0 && forward && k === 0) return; // la tapa ya sonó
+      pageSound(k * STAGGER * 1.6);
+    });
     spread = target;
     bookState();
   }

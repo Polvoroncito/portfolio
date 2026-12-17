@@ -2,9 +2,11 @@
 .edbtn {
   position: fixed; left: 18px; bottom: 18px; z-index: 90;
   min-height: 46px; padding: 0 18px;
-  border-radius: 999px;
+  -webkit-appearance: none; appearance: none;
+  border-radius: var(--btn-r2, 999px);
   border: 1.5px solid rgba(18, 58, 46, 0.25);
   background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   font: 600 14px var(--sans); color: var(--deep);
   display: flex; align-items: center; gap: 8px;
@@ -17,7 +19,7 @@
 .ed {
   position: fixed; left: 18px; bottom: 76px; z-index: 90;
   width: min(340px, calc(100vw - 36px));
-  max-height: calc(100svh - 110px); overflow: auto;
+  max-height: calc(100vh - 110px); max-height: calc(100svh - 110px); overflow: auto;
   background: #fff; color: var(--ink);
   border-radius: 20px; padding: 18px;
   box-shadow: 0 30px 70px -20px rgba(18, 58, 46, 0.5);
@@ -129,3 +131,19 @@ body.editing .piece:hover { transform: none; }
 .slop p { margin: 5px 0 0 27px; font-size: 12.5px; }
 .slop p.rec { color: var(--deep); font-weight: 600; }
 .slop li:has(input:not(:checked)) { opacity: 0.6; }
+
+.ed .tg--sm { padding: 9px 12px; font-size: 13px; margin: 6px 0 10px; }
+
+/* agarradera para mover la etiqueta de la portada */
+.ed-grip {
+  position: absolute; top: -12px; right: -12px;
+  width: 26px; height: 26px; padding: 0;
+  -webkit-appearance: none; appearance: none;
+  border: 0; border-radius: 50%;
+  background: var(--deep); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: grab; touch-action: none;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.ed-grip svg { width: 14px; height: 14px; fill: currentColor; }
+.cover__label.is-sel { outline: 2px dashed var(--blue); outline-offset: 4px; }

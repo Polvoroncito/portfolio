@@ -68,12 +68,14 @@
     ['sombras', 'Sombras dobles', 'Stickers y piezas con sombra marcada para parecer "reales".', 'Dejar, son sutiles.'],
     ['stats', 'Cifras grandes en notas de color', 'El bloque +50 / +10 / 1M es una fórmula muy vista. Tus cifras son reales, así que aquí sí suma.', 'Dejar.'],
     ['cursor', 'Cursor personalizado', 'Un cursor de lápiz es simpático, pero algunos lo sienten como truco.', 'Tu gusto. Solo aparece en computadora.'],
-    ['sonido', 'Sonido al pasar página', 'Hay quien navega con audio y se sorprende.', 'Dejar en "Suave" con volumen bajo.'],
+    ['sonido', 'Sonido al pasar página', 'Hay quien navega con audio y se sorprende.', 'Dejar con volumen bajo: son grabaciones reales y discretas.'],
   ];
 
-  const DEFAULT = { vars: {}, fonts: {}, acuarela: true, sonido: 'suave', volumen: 45, cursor: 'lapiz', off: [] };
+  const DEFAULT = { vars: {}, fonts: {}, acuarela: true, sonido: 'hoja', tapa: true, volumen: 45, cursor: 'lapiz', forma: 'redondos', off: [] };
   let st = { ...DEFAULT };
   try { st = { ...DEFAULT, ...(JSON.parse(localStorage.getItem(KEY) || 'null') || {}) }; } catch (e) {}
+  // los sonidos sintéticos de antes se cambian por la grabación de hoja
+  if (['suave', 'papel', 'pluma'].includes(st.sonido)) st.sonido = 'hoja';
 
   /* ---------- aplicar ---------- */
   function loadFont(q) {
@@ -96,6 +98,8 @@
       root.style.setProperty(k, `${opt[1]}, ${FALLBACK[k]}`);
     });
     body.classList.toggle('fondo-liso', !st.acuarela);
+    body.classList.remove('btn-redondos', 'btn-suaves', 'btn-rectos');
+    body.classList.add(`btn-${st.forma}`);
     body.classList.remove('cur-lapiz', 'cur-tinta');
     const offCursor = st.off.includes('cursor');
     if (!offCursor && st.cursor !== 'normal') body.classList.add(`cur-${st.cursor}`);
@@ -110,6 +114,7 @@
   window.libretaEstilo = {
     get sonido() { return st.off.includes('sonido') ? 'off' : st.sonido; },
     get volumen() { return st.volumen / 100; },
+    get tapa() { return st.tapa; },
     reset() { try { localStorage.removeItem(KEY); } catch (e) {} },
   };
 
@@ -170,6 +175,9 @@
   }
   seg('#stSonido', 'sonido');
   seg('#stCursor', 'cursor');
+  seg('#stForma', 'forma');
+  $('#stTapa').checked = st.tapa;
+  $('#stTapa').addEventListener('change', (e) => { st.tapa = e.target.checked; save(); });
   $('#stVol').value = st.volumen;
   $('#stVol').addEventListener('input', (e) => { st.volumen = +e.target.value; });
   $('#stVol').addEventListener('change', () => { save(); window.libreta?.pageSound?.(); });

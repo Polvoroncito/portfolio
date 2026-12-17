@@ -4,8 +4,12 @@
    que la libreta guardada esté lista cuando se arman las hojas. */
 (() => {
   const KEY = 'libreta-cms-v1';
-  const STICKERS = ['flor', 'martini', 'tomates', 'sardinas', 'refrescos', 'gatos',
-    'timbre-charm', 'disco', 'aceitunas', 'timbre-vino', 'corazon'];
+  const STICKERS = ['sol', 'ojo', 'estrella', 'fresas', 'catarina', 'pez', 'sardinas',
+    'lucky', 'peace', 'pinguino', 'sirenas', 'dino', 'solar', 'brazil', 'panam',
+    'hotel-paris', 'ambos-mundos', 'sf-nube', 'sf-letrero', 'sf-astro', 'sf-codey'];
+  // stickers de la primera tanda -> su reemplazo (para libretas ya guardadas)
+  const OLD = { corazon: 'sol', disco: 'ojo', gatos: 'fresas', martini: 'sf-codey', flor: 'estrella',
+    refrescos: 'catarina', aceitunas: 'pez', 'timbre-charm': 'lucky', 'timbre-vino': 'panam', tomates: 'hotel-paris' };
   const TEXT = [
     '.page__head span', '.page__body h2', '.page__body h3', '.page__body p',
     '.page__body li:not(:has(p, h3, a))', '.page__body dt', '.page__body dd',
@@ -26,6 +30,12 @@
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved?.book) book.innerHTML = saved.book;
   } catch (e) { /* nada guardado */ }
+  book.querySelectorAll('img.stk').forEach((img) => {
+    const m = img.getAttribute('src').match(/stickers\/([\w-]+)\.webp/);
+    if (m && OLD[m[1]]) img.src = `assets/stickers/${OLD[m[1]]}.webp`;
+  });
+  const label = book.querySelector('.cover__label');
+  if (label && !label.style.getPropertyValue('--x')) label.style.cssText += ';--x:50%;--y:85%;--r:-2deg';
 
   const isEditing = () => document.body.classList.contains('editing');
   const msg = (t) => {
@@ -54,10 +64,11 @@
       if (on) el.setAttribute('contenteditable', 'true');
       else el.removeAttribute('contenteditable');
     });
-    book.querySelectorAll('.ed-add, .ed-del').forEach((el) => el.remove());
+    book.querySelectorAll('.ed-add, .ed-del, .ed-grip').forEach((el) => el.remove());
     if (on) {
       book.querySelectorAll('.pieces').forEach((p) => p.append(addButton()));
       book.querySelectorAll('.piece').forEach((p) => p.append(delButton()));
+      book.querySelector('.cover__label')?.append(gripButton());
     } else {
       select(null);
     }
@@ -67,6 +78,14 @@
     b.type = 'button';
     b.className = 'ed-add';
     b.textContent = '+ Agregar pieza';
+    return b;
+  }
+  function gripButton() {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ed-grip';
+    b.setAttribute('aria-label', 'Mover etiqueta de la portada');
+    b.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="4" cy="3" r="1.3"/><circle cx="10" cy="3" r="1.3"/><circle cx="4" cy="7" r="1.3"/><circle cx="10" cy="7" r="1.3"/><circle cx="4" cy="11" r="1.3"/><circle cx="10" cy="11" r="1.3"/></svg>';
     return b;
   }
   function delButton() {
@@ -89,6 +108,9 @@
     selected = el;
     selbox.hidden = !el;
     if (el) el.classList.add('is-sel');
+    const isLabel = !!el?.classList.contains('cover__label');
+    $('#selname').textContent = isLabel ? 'Etiqueta de la portada' : 'Sticker seleccionado';
+    selbox.querySelectorAll('[data-act="del"], [data-act="front"]').forEach((b) => { b.hidden = isLabel; });
   }
   const num = (el, v, d) => parseFloat(el.style.getPropertyValue(v)) || d;
 
@@ -98,8 +120,15 @@
     const s = selected;
     if (act === 'rotl') s.style.setProperty('--r', `${num(s, '--r', 0) - 10}deg`);
     if (act === 'rotr') s.style.setProperty('--r', `${num(s, '--r', 0) + 10}deg`);
-    if (act === 'big') s.style.setProperty('--w', `${Math.min(70, num(s, '--w', 20) + 3)}%`);
-    if (act === 'small') s.style.setProperty('--w', `${Math.max(5, num(s, '--w', 20) - 3)}%`);
+    const isLabel = s.classList.contains('cover__label');
+    if (act === 'big') {
+      if (isLabel) s.style.setProperty('--s', Math.min(2, num(s, '--s', 1) + 0.1).toFixed(2));
+      else s.style.setProperty('--w', `${Math.min(70, num(s, '--w', 20) + 3)}%`);
+    }
+    if (act === 'small') {
+      if (isLabel) s.style.setProperty('--s', Math.max(0.6, num(s, '--s', 1) - 0.1).toFixed(2));
+      else s.style.setProperty('--w', `${Math.max(5, num(s, '--w', 20) - 3)}%`);
+    }
     if (act === 'front') {
       const max = Math.max(4, ...[...s.parentElement.querySelectorAll('.stk')].map((x) => +x.style.zIndex || 4));
       s.style.zIndex = max + 1;
@@ -128,7 +157,8 @@
 
   // arrastrar stickers
   book.addEventListener('pointerdown', (e) => {
-    const stk = e.target.closest('.stk');
+    const grip = e.target.closest('.ed-grip');
+    const stk = e.target.closest('.stk') || (grip && grip.closest('.cover__label'));
     if (!isEditing() || !stk) return;
     e.preventDefault();
     select(stk);
@@ -173,7 +203,9 @@
       pendingPieces = null;
       fileInput.value = '';
       fileInput.click();
-    } else if (!e.target.closest('.stk')) {
+    } else if (e.target.closest('.ed-grip') || (e.target.classList.contains('cover__label'))) {
+      select(e.target.closest('.cover__label'));
+    } else if (!e.target.closest('.stk, .cover__label')) {
       select(null);
     }
     // en edición los enlaces y botones de la libreta no navegan
@@ -215,7 +247,7 @@
   function cleanBook() {
     const c = book.cloneNode(true);
     c.querySelectorAll('[contenteditable]').forEach((x) => x.removeAttribute('contenteditable'));
-    c.querySelectorAll('.ed-add, .ed-del').forEach((x) => x.remove());
+    c.querySelectorAll('.ed-add, .ed-del, .ed-grip').forEach((x) => x.remove());
     c.querySelectorAll('.is-sel, .is-drag').forEach((x) => x.classList.remove('is-sel', 'is-drag'));
     c.querySelectorAll('.leaf').forEach((x) => { x.classList.remove('is-flipped'); x.style.zIndex = ''; if (!x.getAttribute('style')) x.removeAttribute('style'); });
     return c;
