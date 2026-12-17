@@ -75,7 +75,11 @@
 
   const DEFAULT = { vars: {}, fonts: {}, fondo: 'collage', sonido: 'hoja', tapa: true, volumen: 45, cursor: 'lapiz', pager: 'lados', forma: 'redondos', off: [] };
   let st = { ...DEFAULT };
-  try { st = { ...DEFAULT, ...(JSON.parse(localStorage.getItem(KEY) || 'null') || {}) }; } catch (e) {}
+  // estilo publicado con la página (lo que se guardó desde el editor) + lo de este navegador
+  let base = {};
+  try { base = JSON.parse(document.getElementById('estilo-base')?.textContent || '{}') || {}; } catch (e) {}
+  st = { ...DEFAULT, ...base };
+  try { st = { ...st, ...(JSON.parse(localStorage.getItem(KEY) || 'null') || {}) }; } catch (e) {}
   // los sonidos sintéticos de antes se cambian por la grabación de hoja
   if (['suave', 'papel', 'pluma'].includes(st.sonido)) st.sonido = 'hoja';
   // antes era un interruptor de acuarela sí/no

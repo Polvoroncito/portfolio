@@ -287,7 +287,74 @@
     }
   });
 
-  $('#edsave').addEventListener('click', () => save(true));
+  /* ---------- publicar: deja los cambios en la página para todos los dispositivos ---------- */
+  // En la vista de Claude la libreta puede volver a publicarse a sí misma (solo su dueño).
+  let art = null;
+  try {
+    window.claude?.use?.('artifact').then((a) => {
+      art = a;
+      if (a) $('#edsave').textContent = 'Guardar y publicar';
+    }).catch(() => {});
+  } catch (e) {}
+
+  function bookForPage() {
+    const c = cleanBook();
+    c.setAttribute('data-spread', '0');
+    c.classList.remove('is-open', 'is-end');
+    c.removeAttribute('style');
+    c.querySelectorAll('.leaf').forEach((x) => x.removeAttribute('style'));
+    return c.outerHTML;
+  }
+  function estiloForPage() {
+    try { return JSON.parse(localStorage.getItem('libreta-estilo-v1') || 'null') || {}; } catch (e) { return {}; }
+  }
+  async function pageSource() {
+    try {
+      const r = await fetch(location.href.split('#')[0], { cache: 'no-store' });
+      if (r.ok) {
+        const t = await r.text();
+        if (t.includes('<!-- LIBRO:INICIO -->')) return t;
+      }
+    } catch (e) {}
+    // respaldo: la página tal como se cargó, sin lo que agrega el JavaScript
+    const d = document.documentElement.cloneNode(true);
+    d.removeAttribute('style');
+    d.querySelector('body').className = '';
+    d.querySelectorAll('.px-title, .visor, .ed-note').forEach((x) => x.remove());
+    d.querySelector('.toolbar__title h1')?.classList.remove('px-on');
+    d.querySelector('#ed')?.classList.remove('open');
+    d.querySelector('#edbtn')?.setAttribute('aria-expanded', 'false');
+    d.querySelectorAll('#tray, #pals, #sws, #fonts, #slop').forEach((x) => { x.innerHTML = ''; });
+    const t = `<!DOCTYPE html>\n${d.outerHTML}`;
+    return t.includes('<!-- LIBRO:INICIO -->') ? t : null;
+  }
+  async function publish() {
+    if (!art) return false;
+    let src = await pageSource();
+    if (!src) { msg('No pude preparar la página para publicar. Usa "Descargar cambios".'); return false; }
+    const bookHtml = bookForPage();
+    const est = JSON.stringify(estiloForPage()).replace(/</g, '\\u003c');
+    src = src.replace(/<!-- LIBRO:INICIO -->[\s\S]*<!-- LIBRO:FIN -->/, () => `<!-- LIBRO:INICIO -->\n    ${bookHtml}\n    <!-- LIBRO:FIN -->`);
+    src = src.replace(/(<script type="application\/json" id="estilo-base">)[\s\S]*?(<\/script>)/, (m, a, b) => a + est + b);
+    try {
+      msg('Publicando…');
+      await art.publish(src);
+      clearTimeout(typing);
+      try { localStorage.removeItem(KEY); localStorage.removeItem('libreta-estilo-v1'); } catch (e) {}
+      return true;
+    } catch (err) {
+      const why = String(err?.code || err?.message || err);
+      if (/conflict/i.test(why)) msg('Alguien publicó al mismo tiempo; la página se recargó. Vuelve a guardar.');
+      else if (/not_writer|not_granted/i.test(why)) msg('Solo el dueño puede publicar. Tus cambios quedan en este navegador.');
+      else msg('No se pudo publicar. Tus cambios quedan en este navegador.');
+      return false;
+    }
+  }
+
+  $('#edsave').addEventListener('click', async () => {
+    save(!art);
+    if (art && await publish()) msg('Publicado: ya se ve en todos tus dispositivos.');
+  });
 
   $('#edreset').addEventListener('click', (e) => {
     const b = e.currentTarget;

@@ -507,6 +507,7 @@ body:not(.x-hover) .piece:hover { transform: rotate(0) scale(1.05); box-shadow: 
 
 /* las piezas se abren en grande */
 body:not(.editing) .piece img { cursor: zoom-in; }
+body:not(.editing) :is(.piece--reel, .piece[data-href]) img { cursor: pointer; }
 .piece .tape { width: 3.6em; height: 1.1em; top: -0.55em; }
 
 /* journey dibujado */

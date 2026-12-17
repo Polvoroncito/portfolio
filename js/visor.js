@@ -39,7 +39,7 @@
 
   function open(el) {
     const face = el.closest('.face');
-    list = [...face.querySelectorAll('.piece img')];
+    list = [...face.querySelectorAll('.piece:not(.piece--reel):not([data-href]) img')];
     back = document.activeElement;
     box.hidden = false;
     document.body.classList.add('visor-open');
@@ -60,6 +60,14 @@
     if (!el || editing()) return;
     e.preventDefault();
     e.stopPropagation();
+    // piezas con enlace (el demo reel): abren su página en otra pestaña
+    const href = el.closest('[data-href]')?.dataset.href || (el.closest('.piece--reel') ? 'https://vimeo.com/893856786' : '');
+    if (/^https:\/\//.test(href)) {
+      const a = document.createElement('a');
+      a.href = href; a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+      return;
+    }
     open(el);
   });
 

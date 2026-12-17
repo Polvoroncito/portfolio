@@ -41,6 +41,7 @@
     </header>
 
     <!-- ===================== LIBRETA ===================== -->
+    <!-- LIBRO:INICIO -->
     <div class="book" id="book" data-spread="0">
 
       <!-- Hoja 0: portada / Inicio -->
@@ -300,7 +301,7 @@
               <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/ilus-1.webp" alt="Retrato ilustrado en tonos cálidos"><figcaption>Retrato dorado</figcaption></figure>
               <figure class="piece"><span class="tape tape--pink"></span><img src="assets/img/proyectos/ilus-2.webp" alt="Retrato ilustrado en rosa y naranja"><figcaption>Retrato en rosa</figcaption></figure>
               <figure class="piece"><span class="tape"></span><img src="assets/img/proyectos/ilus-3.webp" alt="Ilustración de un gato"><figcaption>Gato</figcaption></figure>
-              <figure class="piece piece--reel"><span class="tape tape--pink"></span><img src="assets/img/proyectos/reel-1.webp" alt="Portada del demo reel"><figcaption>Demo reel ▶</figcaption></figure>
+              <figure class="piece piece--reel" data-href="https://vimeo.com/893856786"><span class="tape tape--pink"></span><img src="assets/img/proyectos/reel-1.webp" alt="Portada del demo reel"><figcaption>Demo reel ↗</figcaption></figure>
             </div>
           </div>
           <img class="stk" src="assets/stickers/pez.webp" alt="" style="--x:90%;--y:16%;--w:10%;--r:18deg">
@@ -484,6 +485,7 @@
       </section>
 
     </div>
+    <!-- LIBRO:FIN -->
 
     <nav class="pager" aria-label="Navegación de páginas">
       <button class="round round--sm" id="prev" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
@@ -499,7 +501,7 @@
   </button>
   <div class="ed" id="ed" role="dialog" aria-label="Editor de la libreta">
     <h4>Editar libreta</h4>
-    <p>Los cambios se guardan solo en este navegador. Para verlos en otros dispositivos, usa "Descargar cambios" y mándame el archivo para subirlos al sitio.</p>
+    <p>Al tocar "Guardar y publicar" tus cambios quedan en la página y se ven en todos tus dispositivos. Si el botón solo dice "Guardar", se quedan en este navegador: usa "Descargar cambios" y mándame el archivo.</p>
 
     <details class="eds" open>
       <summary>Contenido</summary>
@@ -588,6 +590,7 @@
   </div>
   <input type="file" id="edfile" accept="image/*" hidden>
 
+  <script type="application/json" id="estilo-base">{}</script>
   <script src="js/estilo.js"></script>
   <script src="js/titulo-pixel.js"></script>
   <script src="js/editor.js"></script>
