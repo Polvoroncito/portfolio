@@ -2,6 +2,12 @@
    la revisión de detalles que pueden verse a "slop". Se guarda en
    localStorage y se aplica en <html>/<body>, así "Copiar página" la
    lleva incluida. */
+
+// En el sitio público (GitHub Pages) no hay editor y no se aplica nada guardado
+// en el navegador: todos ven la versión publicada. Con ?editar se puede forzar.
+window.LIBRETA_PUBLICA = /\.github\.io$/i.test(location.hostname) &&
+  !new URLSearchParams(location.search).has('editar');
+
 (() => {
   const KEY = 'libreta-estilo-v1';
   const root = document.documentElement;
@@ -79,7 +85,9 @@
   let base = {};
   try { base = JSON.parse(document.getElementById('estilo-base')?.textContent || '{}') || {}; } catch (e) {}
   st = { ...DEFAULT, ...base };
-  try { st = { ...st, ...(JSON.parse(localStorage.getItem(KEY) || 'null') || {}) }; } catch (e) {}
+  if (!window.LIBRETA_PUBLICA) {
+    try { st = { ...st, ...(JSON.parse(localStorage.getItem(KEY) || 'null') || {}) }; } catch (e) {}
+  }
   // los sonidos sintéticos de antes se cambian por la grabación de hoja
   if (['suave', 'papel', 'pluma'].includes(st.sonido)) st.sonido = 'hoja';
   // antes era un interruptor de acuarela sí/no

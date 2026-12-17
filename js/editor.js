@@ -3,6 +3,11 @@
    la página completa para subirla al sitio. Se carga antes que main.js para
    que la libreta guardada esté lista cuando se arman las hojas. */
 (() => {
+  // sitio público: fuera el editor (ver estilo.js)
+  if (window.LIBRETA_PUBLICA) {
+    ['#edbtn', '#ed', '#edfile'].forEach((s) => document.querySelector(s)?.remove());
+    return;
+  }
   const KEY = 'libreta-cms-v1';
   const STICKERS = ['sol', 'ojo', 'estrella', 'fresas', 'catarina', 'pez', 'sardinas',
     'lucky', 'peace', 'pinguino', 'sirenas', 'dino', 'solar', 'brazil', 'panam',
