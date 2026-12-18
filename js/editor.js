@@ -81,6 +81,7 @@
 
   /* ---------- modo edición ---------- */
   function setEditing(on) {
+    if (on) window.libretaIdioma?.set('es'); // se edita el texto original, en español
     document.body.classList.toggle('editing', on);
     $('#edhint').hidden = !on;
     $('#edon').checked = on;
@@ -269,6 +270,7 @@
 
   /* ---------- guardar / copiar / restablecer ---------- */
   function cleanBook() {
+    window.libretaIdioma?.set('es');
     const c = book.cloneNode(true);
     c.querySelectorAll('[contenteditable]').forEach((x) => x.removeAttribute('contenteditable'));
     c.querySelectorAll('.ed-add, .ed-del, .ed-grip').forEach((x) => x.remove());

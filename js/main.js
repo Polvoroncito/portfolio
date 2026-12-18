@@ -17,6 +17,7 @@
     correos: 'Correos HTML', pauta: 'Pauta pagada', fotografia: 'Fotografía', proceso: 'Proceso creativo',
   };
   const editing = () => document.body.classList.contains('editing');
+  const nm = (s) => window.libretaIdioma?.name(s) ?? s; // inglés/español (js/idioma.js)
 
   let spread = 0;      // número de hojas volteadas (0 = libreta cerrada)
   // móvil: una página a la vez. página p = 2·hoja + (trasera ? 1 : 0); 0 = portada
@@ -106,18 +107,18 @@
       prevBtn.disabled = mp === 0;
       nextBtn.disabled = mp === LAST;
       const sec = faceAt(mp).dataset.section;
-      label.textContent = mp === 0 ? 'Portada' : mp === LAST ? 'Contraportada' : `${NAMES[sec] || ''} · ${mp}`;
+      label.textContent = mp === 0 ? nm('Portada') : mp === LAST ? nm('Contraportada') : `${nm(NAMES[sec] || '')} · ${mp}`;
       shift();
       return;
     }
     shift();
     prevBtn.disabled = spread === 0;
     nextBtn.disabled = spread === N;
-    if (spread === 0) label.textContent = 'Portada';
-    else if (spread === N) label.textContent = 'Contraportada';
+    if (spread === 0) label.textContent = nm('Portada');
+    else if (spread === N) label.textContent = nm('Contraportada');
     else {
       const sec = leaves[spread - 1].querySelector('.back')?.dataset.section;
-      label.textContent = `${NAMES[sec] || ''} · ${spread * 2 - 1}–${spread * 2}`;
+      label.textContent = `${nm(NAMES[sec] || '')} · ${spread * 2 - 1}–${spread * 2}`;
     }
   }
 
@@ -185,7 +186,7 @@
     return out;
   }
   const goToAny = (t) => (mobile.matches ? goPage(t <= 0 ? 0 : t * 2 - 1) : goTo(t));
-  window.libreta = { goTo: goToAny, goToSection, visiblePages, pageSound, get spread() { return spread; } };
+  window.libreta = { goTo: goToAny, goToSection, visiblePages, pageSound, refresh: bookState, get spread() { return spread; } };
 
   /* ---------- eventos ---------- */
   prevBtn.addEventListener('click', () => step(-1));

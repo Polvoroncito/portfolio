@@ -3,9 +3,10 @@
    localStorage y se aplica en <html>/<body>, así "Copiar página" la
    lleva incluida. */
 
-// En el sitio público (GitHub Pages) no hay editor y no se aplica nada guardado
-// en el navegador: todos ven la versión publicada. Con ?editar se puede forzar.
-window.LIBRETA_PUBLICA = /\.github\.io$/i.test(location.hostname) &&
+// En el sitio público (plvrn.space o GitHub Pages) no hay editor y no se aplica
+// nada guardado en el navegador: todos ven la versión publicada. Con ?editar se
+// puede forzar.
+window.LIBRETA_PUBLICA = /(^|\.)plvrn\.space$|\.github\.io$/i.test(location.hostname) &&
   !new URLSearchParams(location.search).has('editar');
 
 (() => {

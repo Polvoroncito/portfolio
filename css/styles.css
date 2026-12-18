@@ -124,6 +124,9 @@ button { font: inherit; cursor: pointer; }
 .round svg { display: block; width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
 .round--sm { width: 36px; height: 36px; font-size: 1rem; }
 .round:disabled { opacity: 0.35; pointer-events: none; }
+/* botón de idioma: muestra el idioma al que cambia */
+.round.lang span { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; }
+body.editing .round.lang { opacity: 0.35; pointer-events: none; }
 #btnSound .off, #btnSound[aria-pressed="false"] .on { display: none; }
 #btnSound[aria-pressed="false"] .off { display: block; }
 
@@ -638,6 +641,7 @@ body:not(.editing) :is(.piece--reel, .piece[data-href]) img { cursor: pointer; }
 }
 @media (max-width: 390px) {
   .toolbar__title h1 { font-size: 1.35rem; }
+  .round.lang { width: 30px; }
   .pager { margin-left: 44px; }
 }
 
